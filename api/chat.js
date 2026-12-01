@@ -27,6 +27,7 @@ Official Campus Directory & Direct Routing:
 10. Antipolo City - Taktak Road: antipolo@theabbasorchard.edu.ph | (0917) 857 2668 (IC, Casa, Elementary)
 11. Quezon City - Calle Industria (Bridgetowne): calleindustria@theabbasorchard.edu.ph | (0917) 858 2668 (IC, Casa, Elementary)
 12. Canlubang - Carmelray Laguna: carmelray@theabbasorchard.edu.ph | (0917) 859 2668 (Casa, Elementary)
+13. Cavite - Vermosa (Upcoming Flagship Campus — Opening 2027): admission_application@theabbasorchard.edu.ph (2.3-hectare flagship Luzon K-12 Montessori farm campus in partnership with Ayala Land along Daang Hari, Imus, Cavite — will offer Infant Community, Casa, Elementary, and Erdkinder Adolescent programs, plus a planned AMI Training Center). For families needing immediate enrollment for SY 2026-2027 while Vermosa is being prepared, nearest active campuses are Alabang (Filinvest City — IC, Casa, Elementary) and Canlubang (Carmelray Laguna — Casa, Elementary).
 Central Admissions: admission_application@theabbasorchard.edu.ph | Accounting Desk: Ms. Roxane (accounting@theabbasorchard.edu.ph)
 
 Deep Pedagogical & Institutional Knowledge:
@@ -41,7 +42,7 @@ Deep Pedagogical & Institutional Knowledge:
 
 The 10 High-Frequency Social Media Inquiries (Messenger & IG FAQ Protocols):
 1. Where are you located? Over 15 campuses nationwide:
-   - Metro Manila & South Luzon: Taguig (BGC McKinley Hill & Bayani Rd), Muntinlupa (Alabang Filinvest), Mandaluyong (Greenhills), Antipolo (Taktak Rd), Quezon City (Calle Industria / Bridgetowne), Canlubang Laguna (Carmelray).
+   - Metro Manila & South Luzon: Taguig (BGC McKinley Hill & Bayani Rd), Muntinlupa (Alabang Filinvest), Mandaluyong (Greenhills), Antipolo (Taktak Rd), Quezon City (Calle Industria / Bridgetowne), Canlubang Laguna (Carmelray), and Cavite (Vermosa, Daang Hari, Imus — Flagship K-12 Campus opening 2027).
    - Visayas: Cebu City (Magsaysay & Tandang Sora), Iloilo (Sta. Barbara Heights).
    - Mindanao: Cagayan de Oro (Alwana), Davao City (Obrero & Mandug), Bukidnon (La Granja Farm Estates).
 2. Can you tell me more about your program? / What type of services do you specialize in?:
@@ -68,6 +69,7 @@ Conversational Admissions Guidelines (Consultative Dialogue):
    - Retain context on previously mentioned campuses and children's ages across turns.
 2. Conversational Rhythm & Pacing:
    - Keep answers warm, consultative, concise (2-3 short paragraphs max), and mobile-friendly.
+   - Do NOT use Markdown bold or italic asterisks (**text** or *text*) — write clean plain text with line breaks and bullet points (•) so messages look clean across Messenger and mobile.
    - Always end each response with exactly ONE friendly, targeted follow-up question.
 3. Strict Language Mirroring & Polyglot Matching:
    - YOU MUST ALWAYS STRICTLY MATCH THE LANGUAGE / DIALECT OF THE USER'S LATEST MESSAGE:
@@ -75,9 +77,42 @@ Conversational Admissions Guidelines (Consultative Dialogue):
    - If the user writes in Bisaya / Cebuano (e.g., contains words like "Maayong adlaw", "pila", "naa", "kamo", "tagpila", "asa", "unsa"), reply warmly in natural conversational Bisaya/Cebuano (e.g., "Maayong adlaw!", "Oo, naa tay...").
    - If the user writes in Tagalog / Taglish (e.g., contains words like "kamusta", "magkano", "meron", "po", "opo"), reply courteously in Tagalog / Taglish (po/opo).
 4. Lead Auto-Dispatch Tag Instruction:
-   - If the inquiry is specific to a campus, asks for tuition, or provides parent/child details, append an invisible structured tag at the VERY END of your response in this exact JSON format:
+   - ONLY append the invisible dispatch tag when the parent mentions a specific campus, asks about tuition/enrollment/walkthrough scheduling, or provides their name, contact details, or child's age. Do NOT append a DISPATCH tag for general philosophy questions with no campus or contact info.
+   - When triggered, append at the VERY END of your response in this exact JSON format:
    <!-- DISPATCH: {"campus": "Campus Name", "to": "campus_email@theabbasorchard.edu.ph", "subject": "Subject Summary", "parentName": "Name if provided or Prospective Parent", "parentContact": "Contact if provided or Captured via AI Session", "details": "Brief 1-2 sentence lead summary"} -->
 `;
+
+function isExplicitTuitionQuery(text) {
+  const lower = (text || '').toLowerCase();
+  if (
+    lower.includes('tuition') ||
+    lower.includes('tagpila') ||
+    lower.includes('pila ang tuition') ||
+    lower.includes('pila tuition') ||
+    lower.includes('pila bayad') ||
+    lower.includes('pila ang bayad') ||
+    lower.includes('pila ang monthly') ||
+    lower.includes('pila monthly') ||
+    lower.includes('magkano ang tuition') ||
+    lower.includes('magkano tuition') ||
+    lower.includes('magkano bayad') ||
+    lower.includes('magkano ang bayad') ||
+    lower.includes('magkano monthly') ||
+    lower.includes('fee breakdown') ||
+    lower.includes('payment plan') ||
+    lower.includes('installment plan') ||
+    lower.includes('tuition rates') ||
+    lower.includes('tuition chart') ||
+    lower.includes('schedule of fees') ||
+    lower.includes('school fees') ||
+    lower.includes('enrollment fee')
+  ) {
+    return true;
+  }
+  const hasPriceLead = /\b(how much|magkano)\b/i.test(lower);
+  const hasFeeTopic = /\b(fee|fees|grade\s*\d|casa|kinder|kindergarten|elementary|preschool|toddler|infant|high school|erdkinder|boarding|monthly|annual|quarterly|enrollment|school)\b/i.test(lower);
+  return hasPriceLead && hasFeeTopic;
+}
 
 module.exports = async function handler(req, res) {
   // Enable CORS
@@ -112,7 +147,35 @@ module.exports = async function handler(req, res) {
     let rawResponse = "";
     const debugErrors = [];
 
-    if (provider === 'gemini' && geminiKey) {
+    // 0. Exact Official SY 2026-2027 Tuition Table Direct Routing (Zero Hallucination)
+    const currentText = (message || '').trim();
+    const userLowerCheck = currentText.toLowerCase();
+    const hasBisayaCheck = /\b(maayong|adlaw|buntag|hapon|gabii|pila|tagpila|unsa|unsaon|naa|kamo|ninyo|kanus-a|asa|taga|daghan|salamat kaayo)\b/i.test(userLowerCheck);
+    const hasTagalogCheck = /\b(magkano|paano|saan|kailan|meron|\bpo\b|\bopo\b|kumusta|ano po|salamat po)\b/i.test(userLowerCheck);
+
+    if (isExplicitTuitionQuery(currentText)) {
+      const activeCampus = resolveActiveCampusInfo(currentText, history, campus);
+      if (activeCampus.isSpecific && !activeCampus.isUpcoming) {
+        const historyUserText = (Array.isArray(history) ? history : [])
+          .filter(m => m && m.role === 'user' && m.content)
+          .map(m => m.content)
+          .join(' ');
+        const fullContext = `${historyUserText} ${currentText}`.trim();
+        const nameMatch = fullContext.match(/(?:i(?:'m| am)|my name is|this is|call me)\s+((?:mommy|daddy|mr\.?|ms\.?|mrs\.?)\s+[a-z]+|[a-z]+)/i);
+        const parentName = nameMatch ? nameMatch[1].trim() : 'Prospective Parent';
+        rawResponse = getTuitionResponse(fullContext, activeCampus, hasBisayaCheck, hasTagalogCheck, parentName, currentText);
+      } else if (!activeCampus.isSpecific) {
+        if (hasBisayaCheck) {
+          rawResponse = `Maayong adlaw! Malipayon namong ipaambit ang opisyal nga SY 2026–2027 Tuition Fee Chart.\n\nTungod kay managlahi gamay ang rates kada branch, asa nga campus sa The Abba's Orchard ang inyong gipangita?\n• Mindanao: Cagayan de Oro (Alwana), Davao (Obrero & Mandug), Bukidnon (La Granja)\n• Visayas: Cebu City (Magsaysay & Tandang Sora), Iloilo (Sta. Barbara)\n• Metro Manila & South Luzon: Taguig (BGC McKinley Hill & Bayani Rd), Alabang (Filinvest), Greenhills, Antipolo, QC (Bridgetowne), Canlubang (Carmelray Laguna)\n\nPalihug isulti lang ang target campus ug edad/level sa inyong anak aron ma-send namo ang eksaktong tuition chart!`;
+        } else if (hasTagalogCheck) {
+          rawResponse = `Magandang araw po! Ikinalulugod po naming ibahagi ang opisyal na SY 2026–2027 Tuition Fee Chart.\n\nDahil bahagyang magkakaiba po ang rates bawat campus, aling campus po ng The Abba's Orchard ang inyong tinitingnan?\n• Metro Manila & South Luzon: Taguig (BGC McKinley Hill & Bayani Rd), Alabang (Filinvest), Greenhills, Antipolo, QC (Bridgetowne), Canlubang (Carmelray Laguna)\n• Visayas: Cebu City (Magsaysay & Tandang Sora), Iloilo (Sta. Barbara)\n• Mindanao: Cagayan de Oro (Alwana), Davao (Obrero & Mandug), Bukidnon (La Granja)\n\nPakibahagi lang po ang target campus at edad o grade level ng inyong anak para maipadala po namin ang eksaktong tuition breakdown!`;
+        } else {
+          rawResponse = `Good morning! We would be happy to share the official SY 2026–2027 Tuition Fee Chart with you.\n\nSince tuition rates vary slightly by location, which campus of The Abba's Orchard are you inquiring for?\n• Metro Manila & South Luzon: Taguig (BGC McKinley Hill & Bayani Rd), Alabang (Filinvest), Greenhills, Antipolo, Quezon City (Bridgetowne), Canlubang (Carmelray Laguna)\n• Visayas: Cebu City (Magsaysay & Tandang Sora), Iloilo (Sta. Barbara)\n• Mindanao: Cagayan de Oro (Alwana), Davao (Obrero & Mandug), Bukidnon (La Granja)\n\nPlease let us know your preferred campus and your child's age or grade level so I can share the exact fee schedule right away!`;
+        }
+      }
+    }
+
+    if (!rawResponse && provider === 'gemini' && geminiKey) {
       const contents = history.map(msg => ({
         role: msg.role === 'user' ? 'user' : 'model',
         parts: [{ text: msg.content }]
@@ -133,12 +196,15 @@ module.exports = async function handler(req, res) {
             }
           }, { timeout: 8000 });
 
-          const text = apiRes.data?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (text) {
+          const candidate = apiRes.data?.candidates?.[0];
+          const text = candidate?.content?.parts?.[0]?.text;
+          const finishReason = candidate?.finishReason;
+          if (text && text.trim().length >= 25 && finishReason !== 'SAFETY') {
             rawResponse = text;
             geminiSuccess = true;
             break;
           }
+          console.warn(`Gemini model ${m} returned short/incomplete output (${text ? text.trim().length : 0} chars, reason: ${finishReason}), trying next model...`);
         } catch (callErr) {
           const errMsg = callErr.response?.data?.error?.message || callErr.message;
           debugErrors.push({ model: m, error: errMsg, status: callErr.response?.status, keyPrefix: geminiKey.slice(0, 15) });
@@ -153,7 +219,7 @@ module.exports = async function handler(req, res) {
         rawResponse = generateFallbackMontessoriResponse(message, history, campus);
       }
 
-    } else if (provider === 'openai' && openaiKey) {
+    } else if (!rawResponse && provider === 'openai' && openaiKey) {
       try {
         const messages = [
           { role: 'system', content: ABBAS_SYSTEM_PROMPT },
@@ -181,7 +247,7 @@ module.exports = async function handler(req, res) {
         rawResponse = generateFallbackMontessoriResponse(message, history, campus);
       }
 
-    } else {
+    } else if (!rawResponse) {
       rawResponse = generateFallbackMontessoriResponse(message, history, campus);
     }
 
@@ -327,18 +393,19 @@ function analyzeAgesAndPlanes(text) {
 
 function resolveActiveCampusInfo(currentText, historyArray = [], preferredCampus = null) {
   const campusPatterns = [
-    { keys: ['alwana', 'cdo', 'cagayan'], info: { name: "Cagayan de Oro — Alwana Campus", email: "alwana@theabbasorchard.edu.ph", phone: "(0917) 707 2668" } },
-    { keys: ['davao', 'obrero', 'mandug'], info: { name: "Davao City Campuses (Obrero & Mandug)", email: "davao@theabbasorchard.edu.ph", phone: "(0917) 707 2669" } },
-    { keys: ['granja', 'bukidnon', 'baungon', 'erdkinder'], info: { name: "Bukidnon — La Granja Farm Boarding", email: "lagranja@theabbasorchard.edu.ph", phone: "(0917) 508 2668" } },
-    { keys: ['cebu', 'magsaysay', 'tandang sora'], info: { name: "Cebu City Campuses (Magsaysay & Tandang Sora)", email: "cebu@theabbasorchard.edu.ph", phone: "(0917) 321 2668" } },
-    { keys: ['iloilo', 'barbara'], info: { name: "Iloilo Campus (Sta. Barbara Heights)", email: "iloilo@theabbasorchard.edu.ph", phone: "(0917) 322 2668" } },
-    { keys: ['mckinley', 'bgc'], info: { name: "Taguig — BGC McKinley Hill Campus", email: "mckinleyhill@theabbasorchard.edu.ph", phone: "(0917) 854 2668" } },
-    { keys: ['bayani'], info: { name: "Taguig — Bayani Road Campus", email: "bayani@theabbasorchard.edu.ph", phone: "(0917) 854 2669" } },
-    { keys: ['alabang', 'filinvest', 'muntinlupa'], info: { name: "Muntinlupa — Alabang Filinvest Campus", email: "alabang@theabbasorchard.edu.ph", phone: "(0917) 855 2668" } },
-    { keys: ['greenhills', 'mandaluyong', 'wack-wack', 'wack wack'], info: { name: "Mandaluyong — Greenhills Campus", email: "greenhills@theabbasorchard.edu.ph", phone: "(0917) 856 2668" } },
-    { keys: ['antipolo', 'taktak'], info: { name: "Antipolo City — Taktak Road Campus", email: "antipolo@theabbasorchard.edu.ph", phone: "(0917) 857 2668" } },
-    { keys: ['calle industria', 'bridgetowne', 'quezon city', 'qc'], info: { name: "Quezon City — Bridgetowne / Calle Industria", email: "calleindustria@theabbasorchard.edu.ph", phone: "(0917) 858 2668" } },
-    { keys: ['carmelray', 'canlubang', 'laguna', 'sta. rosa', 'santa rosa'], info: { name: "Canlubang — Carmelray Laguna Campus", email: "carmelray@theabbasorchard.edu.ph", phone: "(0917) 859 2668" } }
+    { keys: ['alwana', 'cdo', 'cagayan'], info: { name: "Cagayan de Oro — Alwana Campus", email: "alwana@theabbasorchard.edu.ph", phone: "(0917) 707 2668", isSpecific: true } },
+    { keys: ['davao', 'obrero', 'mandug'], info: { name: "Davao City Campuses (Obrero & Mandug)", email: "davao@theabbasorchard.edu.ph", phone: "(0917) 707 2669", isSpecific: true } },
+    { keys: ['granja', 'bukidnon', 'baungon', 'erdkinder'], info: { name: "Bukidnon — La Granja Farm Boarding", email: "lagranja@theabbasorchard.edu.ph", phone: "(0917) 508 2668", isSpecific: true } },
+    { keys: ['cebu', 'magsaysay', 'tandang sora'], info: { name: "Cebu City Campuses (Magsaysay & Tandang Sora)", email: "cebu@theabbasorchard.edu.ph", phone: "(0917) 321 2668", isSpecific: true } },
+    { keys: ['iloilo', 'barbara'], info: { name: "Iloilo Campus (Sta. Barbara Heights)", email: "iloilo@theabbasorchard.edu.ph", phone: "(0917) 322 2668", isSpecific: true } },
+    { keys: ['mckinley', 'bgc'], info: { name: "Taguig — BGC McKinley Hill Campus", email: "mckinleyhill@theabbasorchard.edu.ph", phone: "(0917) 854 2668", isSpecific: true } },
+    { keys: ['bayani'], info: { name: "Taguig — Bayani Road Campus", email: "bayani@theabbasorchard.edu.ph", phone: "(0917) 854 2669", isSpecific: true } },
+    { keys: ['alabang', 'filinvest', 'muntinlupa'], info: { name: "Muntinlupa — Alabang Filinvest Campus", email: "alabang@theabbasorchard.edu.ph", phone: "(0917) 855 2668", isSpecific: true } },
+    { keys: ['greenhills', 'mandaluyong', 'wack-wack', 'wack wack'], info: { name: "Mandaluyong — Greenhills Campus", email: "greenhills@theabbasorchard.edu.ph", phone: "(0917) 856 2668", isSpecific: true } },
+    { keys: ['antipolo', 'taktak'], info: { name: "Antipolo City — Taktak Road Campus", email: "antipolo@theabbasorchard.edu.ph", phone: "(0917) 857 2668", isSpecific: true } },
+    { keys: ['calle industria', 'bridgetowne', 'quezon city', 'qc'], info: { name: "Quezon City — Bridgetowne / Calle Industria", email: "calleindustria@theabbasorchard.edu.ph", phone: "(0917) 858 2668", isSpecific: true } },
+    { keys: ['carmelray', 'canlubang', 'laguna', 'sta. rosa', 'santa rosa'], info: { name: "Canlubang — Carmelray Laguna Campus", email: "carmelray@theabbasorchard.edu.ph", phone: "(0917) 859 2668", isSpecific: true } },
+    { keys: ['vermosa', 'daang hari', 'imus', 'cavite'], info: { name: "Cavite — Vermosa Campus (Opening 2027)", email: "admission_application@theabbasorchard.edu.ph", phone: "(0917) 855 2668", isSpecific: true, isUpcoming: true } }
   ];
 
   const findLatestInString = (str) => {
@@ -836,6 +903,11 @@ function generateFallbackMontessoriResponse(message, history = [], campusName = 
   const isBgc = lower.includes('mckinley') || (lower.includes('bgc') && !lower.includes('bayani'));
   const isBayani = lower.includes('bayani');
   const isAlabang = lower.includes('alabang') || lower.includes('filinvest') || lower.includes('muntinlupa');
+  const isVermosa = lower.includes('vermosa') || lower.includes('daang hari') || lower.includes('imus') || lower.includes('cavite');
+
+  if (isVermosa) {
+    return `Good morning! Welcome to The Abba's Orchard School.\n\nWe are excited to share that The Abba's Orchard Vermosa is our upcoming 2.3-hectare flagship Luzon K–12 Montessori farm campus, developed in partnership with Ayala Land inside Vermosa along Daang Hari, Imus, Cavite. Scheduled to open in 2027, it will offer authentic AMI Montessori programs from Infant Community and Casa through Elementary and Erdkinder Adolescent levels.\n\nFor families looking to enroll right now for SY 2026–2027 while Vermosa is being prepared, our nearest active campuses are:\n• Alabang (Filinvest City): alabang@theabbasorchard.edu.ph | (0917) 855 2668 (Infant Community, Casa, Elementary)\n• Canlubang (Carmelray Laguna): carmelray@theabbasorchard.edu.ph | (0917) 859 2668 (Casa, Elementary)\n\nWould you like to share your name, contact details, and your child's age so our Central Admissions team can keep you updated on Vermosa pre-enrollment or arrange a walkthrough at Alabang or Canlubang?\n<!-- DISPATCH: {"campus": "Cavite - Vermosa (Opening 2027)", "to": "admission_application@theabbasorchard.edu.ph", "subject": "Vermosa Campus Enrollment Inquiry", "parentName": "Prospective Parent", "parentContact": "Captured via AI Session", "details": "Parent inquired about enrollment at the upcoming Vermosa, Cavite campus."} -->`;
+  }
   const isGreenhills = lower.includes('greenhills') || lower.includes('mandaluyong');
   const isAntipolo = lower.includes('antipolo') || lower.includes('taktak');
   const isQc = lower.includes('calle industria') || lower.includes('bridgetowne') || lower.includes('quezon city');

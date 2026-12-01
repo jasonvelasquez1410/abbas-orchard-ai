@@ -149,18 +149,92 @@ async function sendGraphAction(recipientPsid, token, action) {
 }
 
 /**
+ * Strips Markdown formatting (asterisks, headers, raw pipe tables) so messages
+ * render as clean, natural text on Facebook Messenger (PC, Meta Business Suite, and Mobile).
+ */
+function formatForMessenger(rawText) {
+  if (!rawText) return '';
+
+  const lines = String(rawText).split('\n');
+  const formattedLines = [];
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const trimmed = line.trim();
+
+    // Skip Markdown table separator lines like |---|---|---|
+    if (/^\|[\s:-]+(?:\|[\s:-]+)+\|?$/.test(trimmed)) {
+      continue;
+    }
+
+    // Convert Markdown pipe table rows into clean Messenger bullet lines
+    if (trimmed.startsWith('|') && trimmed.endsWith('|')) {
+      const cells = trimmed
+        .slice(1, -1)
+        .split('|')
+        .map(c => c.replace(/\*\*/g, '').replace(/\*/g, '').trim())
+        .filter(Boolean);
+
+      // Skip table header rows
+      if (
+        cells.length >= 2 &&
+        (/^(Payment Plan|Level \/ Program)$/i.test(cells[0]))
+      ) {
+        continue;
+      }
+
+      if (cells.length === 3) {
+        // Single-level tuition table: Payment Plan | Schedule & Terms | Amount
+        formattedLines.push(`• ${cells[0]}: ${cells[2]} (${cells[1]})`);
+        continue;
+      }
+
+      if (cells.length >= 8) {
+        // Full-campus tuition table: Level | Age | Whole | 15% DP | Annual | Semi | Qtr | Monthly
+        formattedLines.push(`• ${cells[0]} (${cells[1]})`);
+        formattedLines.push(`  Whole Year: ${cells[2]} | 15% DP: ${cells[3]} | Monthly (10x): ${cells[7]}`);
+        continue;
+      }
+
+      if (cells.length > 0) {
+        formattedLines.push(`• ${cells.join(' — ')}`);
+        continue;
+      }
+    }
+
+    let cleaned = line;
+    // Strip Markdown headings (### Title -> Title)
+    cleaned = cleaned.replace(/^\s*#{1,6}\s+/, '');
+    // Convert leading Markdown bullet (* item or - item) to clean unicode bullet
+    cleaned = cleaned.replace(/^\s*[\*-]\s+/, '• ');
+    // Strip bold **text** and __text__
+    cleaned = cleaned.replace(/\*\*([^*]+)\*\*/g, '$1');
+    cleaned = cleaned.replace(/__([^_]+)__/g, '$1');
+    // Strip italic *text* (safe against emails)
+    cleaned = cleaned.replace(/(^|[\s([{"'—–-])\*([^*\n]+)\*(?=[\s.,!?;:)\]}"'—–-]|$)/g, '$1$2');
+    // Remove any remaining stray double or single asterisks used for emphasis
+    cleaned = cleaned.replace(/\*\*/g, '').replace(/\*/g, '');
+
+    formattedLines.push(cleaned);
+  }
+
+  return formattedLines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+
+/**
  * Splits text into safe chunks under Facebook's 2000 character limit
  */
 async function sendSplitMessages(recipientPsid, token, fullText) {
   const MAX_CHUNK = 1900;
-  if (!fullText) return;
+  const cleanFullText = formatForMessenger(fullText);
+  if (!cleanFullText) return;
 
-  if (fullText.length <= MAX_CHUNK) {
+  if (cleanFullText.length <= MAX_CHUNK) {
     await axios.post(
       `https://graph.facebook.com/${GRAPH_API_VERSION}/me/messages?access_token=${token}`,
       {
         recipient: { id: recipientPsid },
-        message: { text: fullText }
+        message: { text: cleanFullText }
       },
       { timeout: 8000 }
     );
@@ -168,7 +242,7 @@ async function sendSplitMessages(recipientPsid, token, fullText) {
   }
 
   // Split on double newlines or sentences
-  const paragraphs = fullText.split('\n\n');
+  const paragraphs = cleanFullText.split('\n\n');
   let currentChunk = '';
 
   for (const para of paragraphs) {
