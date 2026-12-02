@@ -57,7 +57,7 @@ META_PAGE_ACCESS_TOKEN=EAA...
 META_APP_SECRET=...
 
 # Central Inboxes
-CENTRAL_ADMISSIONS_EMAIL=admission_application@theabbasorchard.edu.ph
+CENTRAL_ADMISSIONS_EMAIL=admissions@theabbasorchard.edu.ph
 ACCOUNTING_EMAIL=accounting@theabbasorchard.edu.ph
 ```
 

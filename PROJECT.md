@@ -67,7 +67,7 @@ Activation of an intelligent, multi-campus, polyglot (Bisaya / Tagalog / English
 * `META_PAGE_ACCESS_TOKEN`: Page access token for Facebook message dispatching.
 * `LEAD_WEBHOOK_URL`: (Optional) Webhook URL (Google Sheets AppScript, Zapier, Make) for instant lead capture.
 * `RESEND_API_KEY`: (Optional) Resend API key for automated HTML admissions email alerts.
-* `NOTIFICATION_EMAIL_TO`: Central admissions inbox for email lead delivery (`admission_application@theabbasorchard.edu.ph`).
+* `NOTIFICATION_EMAIL_TO`: Central admissions inbox for email lead delivery (`admissions@theabbasorchard.edu.ph`).
 
 ---
 
@@ -157,7 +157,8 @@ Previously, if the AI asked: *"Would you like to experience an observation walkt
 |---|---|---|---|
 | **Bukidnon — La Granja Estates** | IC, Casa, Elementary, Erdkinder Farm Boarding | `lagranja@theabbasorchard.edu.ph` | (0917) 508 2668 |
 | **Cagayan de Oro — Alwana** | Infant Community, Casa, Elementary | `alwana@theabbasorchard.edu.ph` | (0917) 707 2668 |
-| **Davao City — Obrero & Mandug** | IC, Casa, Elementary, Erdkinder | `davao@theabbasorchard.edu.ph` | (0917) 707 2669 |
+| **Davao City — Obrero Campus** | IC, Casa, Elementary | `davao@theabbasorchard.edu.ph` | (0917) 707 2669 |
+| **Davao City — Mandug Campus** | Elementary, Erdkinder | `mandug@theabbasorchard.edu.ph` | 09175079077 |
 | **Cebu City — Magsaysay & Tandang Sora** | Infant Community, Casa, Elementary | `cebu@theabbasorchard.edu.ph` | (0917) 321 2668 |
 | **Iloilo — Sta. Barbara Heights** | Casa dei Bambini, Elementary | `iloilo@theabbasorchard.edu.ph` | (0917) 322 2668 |
 | **Taguig — BGC McKinley Hill** | Infant Community, Casa, Elementary | `mckinleyhill@theabbasorchard.edu.ph` | (0917) 854 2668 |
@@ -167,7 +168,7 @@ Previously, if the AI asked: *"Would you like to experience an observation walkt
 | **Antipolo City — Taktak Road** | Infant Community, Casa, Elementary | `antipolo@theabbasorchard.edu.ph` | (0917) 857 2668 |
 | **Quezon City — Calle Industria (Bridgetowne)** | Infant Community, Casa, Elementary | `calleindustria@theabbasorchard.edu.ph` | (0917) 858 2668 |
 | **Canlubang — Carmelray Laguna** | Casa dei Bambini, Elementary | `carmelray@theabbasorchard.edu.ph` | (0917) 859 2668 |
-| **Central Admissions & Accounting Desk** | Central Desk & Fee Schedules (Ms. Roxane) | `admission_application@theabbasorchard.edu.ph` / `accounting@theabbasorchard.edu.ph` | (0917) 508 2668 |
+| **Central Admissions & Accounting Desk** | Central Desk & Fee Schedules (Ms. Roxane) | `admissions@theabbasorchard.edu.ph` / `accounting@theabbasorchard.edu.ph` | (0917) 508 2668 |
 
 ---
 

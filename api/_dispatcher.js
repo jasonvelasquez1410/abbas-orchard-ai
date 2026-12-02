@@ -18,7 +18,7 @@ async function dispatchLead(dispatchData, channel = 'website') {
 
   const timestamp = new Date().toISOString();
   const campus = dispatchData.campus || 'General Admissions';
-  const targetEmail = dispatchData.to || process.env.CENTRAL_ADMISSIONS_EMAIL || 'admission_application@theabbasorchard.edu.ph';
+  const targetEmail = dispatchData.to || process.env.CENTRAL_ADMISSIONS_EMAIL || 'admissions@theabbasorchard.edu.ph';
   const parentName = dispatchData.parentName || 'Prospective Parent';
   const parentContact = dispatchData.parentContact || 'Captured via AI Session';
   const subject = dispatchData.subject || 'Admissions Inquiry / Tour Request';
