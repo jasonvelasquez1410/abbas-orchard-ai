@@ -120,7 +120,7 @@ Add this single tag to the footer or `<head>` of `theabbasorchard.edu.ph`:
 * **Mindanao:**
   * **Bukidnon - La Granja Estates:** `lagranja@theabbasorchard.edu.ph` | *(0917) 508 2668*
   * **CDO - Alwana:** `alwana@theabbasorchard.edu.ph` | *(0917) 707 2668*
-  * **Davao - Obrero & Mandug:** `davao@theabbasorchard.edu.ph`
+  * **Davao - Obrero & Mandug:** `obrero@theabbasorchard.edu.ph`
 * **Visayas:**
   * **Cebu City - Magsaysay & Tandang Sora:** `cebu@theabbasorchard.edu.ph`
   * **Iloilo - Sta. Barbara Heights:** `iloilo@theabbasorchard.edu.ph`

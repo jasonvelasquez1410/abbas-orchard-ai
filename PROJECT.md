@@ -157,7 +157,7 @@ Previously, if the AI asked: *"Would you like to experience an observation walkt
 |---|---|---|---|
 | **Bukidnon — La Granja Estates** | IC, Casa, Elementary, Erdkinder Farm Boarding | `lagranja@theabbasorchard.edu.ph` | (0917) 508 2668 |
 | **Cagayan de Oro — Alwana** | Infant Community, Casa, Elementary | `alwana@theabbasorchard.edu.ph` | (0917) 707 2668 |
-| **Davao City — Obrero Campus** | IC, Casa, Elementary | `davao@theabbasorchard.edu.ph` | (0917) 707 2669 |
+| **Davao City — Obrero Campus** | IC, Casa, Elementary | `obrero@theabbasorchard.edu.ph` | 09175079990 |
 | **Davao City — Mandug Campus** | Elementary, Erdkinder | `mandug@theabbasorchard.edu.ph` | 09175079077 |
 | **Cebu City — Magsaysay & Tandang Sora** | Infant Community, Casa, Elementary | `cebu@theabbasorchard.edu.ph` | (0917) 321 2668 |
 | **Iloilo — Sta. Barbara Heights** | Casa dei Bambini, Elementary | `iloilo@theabbasorchard.edu.ph` | (0917) 322 2668 |

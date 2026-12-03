@@ -1849,7 +1849,7 @@
     const CAMPUSES = [
       { id: 'lagranja', region: 'Mindanao', name: 'Bukidnon — La Granja Estates', address: 'Pualas, Baungon, Bukidnon', email: 'lagranja@theabbasorchard.edu.ph', phone: '(0917) 508 2668', programs: 'Infant Community, Casa, Elementary, Erdkinder Farm Boarding' },
       { id: 'alwana', region: 'Mindanao', name: 'Cagayan de Oro — Alwana', address: 'Alwana Business Park, Cugman, CDO', email: 'alwana@theabbasorchard.edu.ph', phone: '(0917) 707 2668', programs: 'Infant Community, Casa, Elementary' },
-      { id: 'davao', region: 'Mindanao', name: 'Davao City — Obrero & Mandug', address: 'Loyola St, Obrero / Mandug, Davao City', email: 'davao@theabbasorchard.edu.ph', phone: '(0917) 707 2669', programs: 'Infant Community, Casa, Elementary, Erdkinder' },
+      { id: 'davao', region: 'Mindanao', name: 'Davao City — Obrero & Mandug', address: 'Loyola St, Obrero / Mandug, Davao City', email: 'obrero@theabbasorchard.edu.ph', phone: '09175079990', programs: 'Infant Community, Casa, Elementary, Erdkinder' },
       { id: 'cebu', region: 'Visayas', name: 'Cebu City — Magsaysay & Tandang Sora', address: 'Magsaysay St. / Tandang Sora, Cebu City', email: 'cebu@theabbasorchard.edu.ph', phone: '(0917) 321 2668', programs: 'Infant Community, Casa, Elementary' },
       { id: 'iloilo', region: 'Visayas', name: 'Iloilo — Sta. Barbara Heights', address: 'Sta. Barbara Heights, Iloilo', email: 'iloilo@theabbasorchard.edu.ph', phone: '(0917) 322 2668', programs: 'Casa, Elementary' },
       { id: 'mckinley', region: 'Luzon', name: 'Taguig — BGC McKinley Hill', address: 'Morgan Executive Suites, Florence Way, McKinley Hill', email: 'mckinleyhill@theabbasorchard.edu.ph', phone: '(0917) 854 2668', programs: 'Infant Community, Casa, Elementary' },
@@ -3505,7 +3505,7 @@ function resolveActiveCampusInfo(currentText, historyArray = []) {
   const CAMPUS_LIST = [
     { keywords: ['alwana', 'cdo', 'cagayan'], info: { name: "Cagayan de Oro — Alwana Campus", email: "alwana@theabbasorchard.edu.ph", phone: "(0917) 707 2668" } },
     { keywords: ['mandug'], info: { name: "Davao City — Mandug Campus", email: "mandug@theabbasorchard.edu.ph", phone: "09175079077" } },
-    { keywords: ['davao', 'obrero'], info: { name: "Davao City — Obrero Campus", email: "davao@theabbasorchard.edu.ph", phone: "(0917) 707 2669" } },
+    { keywords: ['davao', 'obrero'], info: { name: "Davao City — Obrero Campus", email: "obrero@theabbasorchard.edu.ph", phone: "09175079990" } },
     { keywords: ['granja', 'bukidnon', 'baungon', 'erdkinder'], info: { name: "Bukidnon — La Granja Farm Boarding", email: "lagranja@theabbasorchard.edu.ph", phone: "(0917) 508 2668" } },
     { keywords: ['cebu', 'magsaysay', 'tandang sora'], info: { name: "Cebu City Campuses (Magsaysay & Tandang Sora)", email: "cebu@theabbasorchard.edu.ph", phone: "(0917) 321 2668" } },
     { keywords: ['iloilo', 'barbara'], info: { name: "Iloilo Campus (Sta. Barbara Heights)", email: "iloilo@theabbasorchard.edu.ph", phone: "(0917) 322 2668" } },
@@ -3982,9 +3982,9 @@ function resolveActiveCampusInfo(currentText, historyArray = []) {
 
       if (isDavao) {
         if (isBisaya) {
-          return `Nalipay mi sa inyong interes sa atong **Davao City Campuses**! 🌱\n\nSa Davao, naa tay duha ka prepared environments para sa inyong anak:\n1. **Obrero Campus:** Infant Community (14 mos–3 yrs), Casa (3–6 yrs), ug Lower & Upper Elementary (6–12 yrs).\n2. **Mandug Campus:** Elementary ug Erdkinder Adolescent farm programs.\n\n📍 *Address:* Loyola St., Bo. Obrero / Mandug, Davao City\n📞 *Direct Line:* (0917) 707 2669\n📧 *Campus Coordinator:* **davao@theabbasorchard.edu.ph**\n\nPila man ang edad sa inyong anak karon, o gusto ba mo mag-schedule og observation tour sa Davao campus?`;
+          return `Nalipay mi sa inyong interes sa atong **Davao City Campuses**! 🌱\n\nSa Davao, naa tay duha ka prepared environments para sa inyong anak:\n1. **Obrero Campus:** Infant Community (14 mos–3 yrs), Casa (3–6 yrs), ug Lower & Upper Elementary (6–12 yrs).\n2. **Mandug Campus:** Elementary ug Erdkinder Adolescent farm programs.\n\n📍 *Address:* Loyola St., Bo. Obrero / Mandug, Davao City\n📞 *Direct Line:* 09175079990\n📧 *Campus Coordinator:* **obrero@theabbasorchard.edu.ph**\n\nPila man ang edad sa inyong anak karon, o gusto ba mo mag-schedule og observation tour sa Davao campus?`;
         }
-        return `We are delighted by your interest in our **Davao City Campuses**! 🌱\n\nIn Davao City, we operate two authentic Montessori prepared environments:\n1. **Obrero Campus:** Infant Community (14 mos – 3 yrs), Casa dei Bambini (3 – 6 yrs), and Lower & Upper Elementary (6 – 12 yrs).\n2. **Mandug Campus:** Elementary and Erdkinder Adolescent environments.\n\n📍 *Address:* Loyola St., Bo. Obrero / Mandug, Davao City\n📞 *Direct Line:* (0917) 707 2669\n📧 *Campus Coordinator:* **davao@theabbasorchard.edu.ph**\n\nHow old is your child, or would you like me to connect you with our Davao admissions coordinator to book a morning observation walkthrough?`;
+        return `We are delighted by your interest in our **Davao City Campuses**! 🌱\n\nIn Davao City, we operate two authentic Montessori prepared environments:\n1. **Obrero Campus:** Infant Community (14 mos – 3 yrs), Casa dei Bambini (3 – 6 yrs), and Lower & Upper Elementary (6 – 12 yrs).\n2. **Mandug Campus:** Elementary and Erdkinder Adolescent environments.\n\n📍 *Address:* Loyola St., Bo. Obrero / Mandug, Davao City\n📞 *Direct Line:* 09175079990\n📧 *Campus Coordinator:* **obrero@theabbasorchard.edu.ph**\n\nHow old is your child, or would you like me to connect you with our Davao admissions coordinator to book a morning observation walkthrough?`;
       }
 
       if (isCdo) {
