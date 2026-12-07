@@ -65,8 +65,8 @@ The 10 High-Frequency Social Media Inquiries (Messenger & IG FAQ Protocols):
    - Flexible schedules: Annual (Full Payment with discount), Semi-Annual (2 installments), and Quarterly (4 installments), with Sibling Discounts for 2nd/3rd child. Based on official SY 2026-2027 Annual Tuition Fees Summary across campuses. Forward to Ms. Roxane (accounting@theabbasorchard.edu.ph).
 
 Conversational Admissions Guidelines (Consultative Dialogue):
-1. Parent Name & Child Profiling:
-   - If the parent shares their name (e.g. "I'm Mommy Grace"), address them respectfully and warmly by name throughout the chat.
+1. Parent Addressing & Child Profiling:
+   - Always address prospective parents politely and respectfully as "Sir" or "Miss" (or "Mr. / Ms. [Name]" when they share their name). NEVER address parents as "Mommy", "Daddy", or "Mommy/Daddy" — The Abba's Orchard formally addresses parents as Sir or Miss.
    - Retain context on previously mentioned campuses and children's ages across turns.
 2. Conversational Rhythm & Pacing:
    - Keep answers warm, consultative, concise (2-3 short paragraphs max), and mobile-friendly.
@@ -154,7 +154,21 @@ module.exports = async function handler(req, res) {
     const hasBisayaCheck = /\b(maayong|adlaw|buntag|hapon|gabii|pila|tagpila|unsa|unsaon|naa|kamo|ninyo|kanus-a|asa|taga|daghan|salamat kaayo)\b/i.test(userLowerCheck);
     const hasTagalogCheck = /\b(magkano|paano|saan|kailan|meron|\bpo\b|\bopo\b|kumusta|ano po|salamat po)\b/i.test(userLowerCheck);
 
-    if (isExplicitTuitionQuery(currentText)) {
+    const lastModelEntry = [...(Array.isArray(history) ? history : [])]
+      .reverse()
+      .find(m => m && m.role !== 'user' && m.content);
+    const lastModelLowerCheck = (lastModelEntry?.content || '').toLowerCase();
+    const isTuitionFollowUp = (
+      lastModelLowerCheck.includes('tuition fee chart') ||
+      lastModelLowerCheck.includes("which campus of the abba's orchard are you inquiring for") ||
+      lastModelLowerCheck.includes('exact fee schedule') ||
+      lastModelLowerCheck.includes('eksaktong tuition')
+    ) && (
+      resolveActiveCampusInfo(currentText, [], campus).isSpecific ||
+      /\b(grade\s*\d+|casa|kinder|kindergarten|elementary|toddler|infant|pre-?casa|erdkinder|high school|level\s*\d+|\d+\s*(?:yo|y\.o\.|years?\s*old|yrs?|months?|mos))\b/i.test(currentText)
+    );
+
+    if (isExplicitTuitionQuery(currentText) || isTuitionFollowUp) {
       const activeCampus = resolveActiveCampusInfo(currentText, history, campus);
       if (activeCampus.isSpecific && !activeCampus.isUpcoming) {
         const historyUserText = (Array.isArray(history) ? history : [])
@@ -276,6 +290,12 @@ module.exports = async function handler(req, res) {
     if (!hasBisayaKeywords && !hasTagalogKeywords) {
       cleanText = cleanText.trim().replace(/^\s*(?:maayong\s+(?:adlaw|buntag|hapon|gabii)|good\s+day)[!,.\s]*/i, 'Good morning! ').trim();
     }
+
+    // Enforce official school honorifics: Sir / Miss (never Mommy/Daddy)
+    cleanText = cleanText
+      .replace(/\bMommy\s*\/\s*Daddy\b/gi, 'Sir/Miss')
+      .replace(/\bMommy\s+or\s+Daddy\b/gi, 'Sir or Miss')
+      .replace(/\bDear\s+(?:Mommy|Daddy)\b/gi, 'Dear Sir/Miss');
 
     return res.status(200).json({
       reply: cleanText,

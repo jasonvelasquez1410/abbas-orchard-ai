@@ -24,9 +24,16 @@ async function dispatchLead(dispatchData, channel = 'website') {
   const subject = dispatchData.subject || 'Admissions Inquiry / Tour Request';
   const details = dispatchData.details || 'Parent engaged with AI Admissions Guide.';
 
+  const channelDisplay =
+    channel === 'facebook_messenger'
+      ? 'Facebook Messenger'
+      : channel === 'instagram_dm'
+      ? 'Instagram DM'
+      : 'Official Website Widget';
+
   const payload = {
     timestamp,
-    channel: channel === 'facebook_messenger' ? 'Facebook Messenger' : 'Official Website Widget',
+    channel: channelDisplay,
     campus,
     targetEmail,
     parentName,

@@ -41,19 +41,24 @@ module.exports = async function handler(req, res) {
   if (req.method === 'POST') {
     const body = req.body;
 
-    if (body && body.object === 'page') {
+    if (body && (body.object === 'page' || body.object === 'instagram')) {
+      const isInstagram = body.object === 'instagram';
       const pageAccessToken = process.env.META_PAGE_ACCESS_TOKEN || 'EAAaF7RUQZBu8BTOKzpgGxgfIZAbeZCkfIaOo4MpBu65ZAiwhqXNYS9PanwZCiDwzu609kfCc30g1eALyd4P8GMYGYyW3DekLFykIw0GoLZBV71DRasuETi60mdKVnf0rB8sYQLHIhK12KKaYWfLd10b8o5HMuK4MS0GXYZC6eEcljpQnC9SqnoKe3gabXpHGiYLMsKvH0v3LDMdBcrICZATP';
-      if (!pageAccessToken) {
-        console.warn('⚠️ Meta webhook received message, but META_PAGE_ACCESS_TOKEN is not configured.');
+      const activeAccessToken = isInstagram ? (process.env.META_IG_ACCESS_TOKEN || pageAccessToken) : pageAccessToken;
+      const channelKey = isInstagram ? 'instagram_dm' : 'facebook_messenger';
+      const channelLabel = isInstagram ? 'INSTAGRAM DM' : 'MESSENGER';
+
+      if (!activeAccessToken) {
+        console.warn(`⚠️ Meta webhook received ${channelLabel} message, but access token is not configured.`);
         return res.status(200).send('EVENT_RECEIVED');
       }
 
       try {
         for (const entry of body.entry || []) {
           for (const webhookEvent of entry.messaging || []) {
-            // Ignore echoes (messages sent by the page itself or Meta Business Suite automated greetings)
+            // Ignore echoes (messages sent by the page/IG itself or Meta Business Suite automated greetings)
             if (webhookEvent.message?.is_echo) {
-              console.log('ℹ️ Skipping echo message originating from the page itself.');
+              console.log(`ℹ️ Skipping echo message originating from ${channelLabel} itself.`);
               continue;
             }
 
@@ -74,18 +79,21 @@ module.exports = async function handler(req, res) {
 
             if (!incomingText) continue;
 
-            console.log(`📩 [MESSENGER INCOMING] From PSID: ${senderPsid} | Message: "${incomingText}"`);
+            console.log(`📩 [${channelLabel} INCOMING] From ID: ${senderPsid} | Message: "${incomingText}"`);
 
             try {
-              // 1. Send 'mark_seen' and 'typing_on' indicators
-              await sendGraphAction(senderPsid, pageAccessToken, 'mark_seen');
-              await sendGraphAction(senderPsid, pageAccessToken, 'typing_on');
+              // 1. Send 'mark_seen' and 'typing_on' indicators (Facebook Messenger)
+              if (!isInstagram) {
+                await sendGraphAction(senderPsid, activeAccessToken, 'mark_seen');
+                await sendGraphAction(senderPsid, activeAccessToken, 'typing_on');
+              }
 
               // 2. Retrieve or initialize multi-turn conversation history
-              if (!messengerSessions.has(senderPsid)) {
-                messengerSessions.set(senderPsid, []);
+              const sessionKey = `${channelKey}:${senderPsid}`;
+              if (!messengerSessions.has(sessionKey)) {
+                messengerSessions.set(sessionKey, []);
               }
-              const history = messengerSessions.get(senderPsid);
+              const history = messengerSessions.get(sessionKey);
 
               // 3. Generate intelligent AI response via unified Montessori engine
               const aiResult = await generateAIResponse(incomingText, history, null);
@@ -96,23 +104,25 @@ module.exports = async function handler(req, res) {
               history.push({ role: 'model', content: replyText });
               if (history.length > 16) history.splice(0, 2);
 
-              // 5. Send message chunks safely (handling Meta 2,000 char limit)
-              await sendSplitMessages(senderPsid, pageAccessToken, replyText);
+              // 5. Send message chunks safely (1,000 char limit for IG DM, 2,000 char limit for Messenger)
+              await sendSplitMessages(senderPsid, activeAccessToken, replyText, isInstagram ? 950 : 1900);
 
               // 6. Dispatch lead notification if contact details or walkthrough booked
               if (aiResult.dispatch) {
-                console.log('⚡ [LEAD CAPTURED VIA FACEBOOK MESSENGER]:', aiResult.dispatch);
+                console.log(`⚡ [LEAD CAPTURED VIA ${channelLabel}]:`, aiResult.dispatch);
                 try {
-                  await dispatchLead(aiResult.dispatch, 'facebook_messenger');
+                  await dispatchLead(aiResult.dispatch, channelKey);
                 } catch (dispErr) {
-                  console.warn('Facebook lead dispatch warning:', dispErr.message);
+                  console.warn(`${channelLabel} lead dispatch warning:`, dispErr.message);
                 }
               }
 
             } catch (eventErr) {
-              console.error('❌ Error processing Messenger event:', eventErr.response?.data || eventErr.message);
+              console.error(`❌ Error processing ${channelLabel} event:`, eventErr.response?.data || eventErr.message);
             } finally {
-              await sendGraphAction(senderPsid, pageAccessToken, 'typing_off');
+              if (!isInstagram) {
+                await sendGraphAction(senderPsid, activeAccessToken, 'typing_off');
+              }
             }
           }
         }
@@ -222,10 +232,10 @@ function formatForMessenger(rawText) {
 }
 
 /**
- * Splits text into safe chunks under Facebook's 2000 character limit
+ * Splits text into safe chunks under Meta's character limit (2000 for Messenger, 1000 for IG DM)
  */
-async function sendSplitMessages(recipientPsid, token, fullText) {
-  const MAX_CHUNK = 1900;
+async function sendSplitMessages(recipientPsid, token, fullText, maxChunk = 1900) {
+  const MAX_CHUNK = maxChunk;
   const cleanFullText = formatForMessenger(fullText);
   if (!cleanFullText) return;
 
