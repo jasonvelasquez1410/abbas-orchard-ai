@@ -1230,6 +1230,36 @@ function matchTuitionRate(rates, text) {
   return null;
 }
 
+function resolveCampusEmail(code, text) {
+  const lower = String(text || '').toLowerCase();
+  if (code === 'LGE/ALW') {
+    if (lower.includes('alwana') || lower.includes('cdo') || lower.includes('cagayan')) {
+      return 'alwana@theabbasorchard.edu.ph';
+    }
+    return 'lagranja@theabbasorchard.edu.ph';
+  }
+  if (code === 'DVO') {
+    if (lower.includes('mandug')) return 'mandug@theabbasorchard.edu.ph';
+    return 'obrero@theabbasorchard.edu.ph';
+  }
+  if (code === 'MCK / BYN') {
+    if (lower.includes('bayani')) return 'bayani@theabbasorchard.edu.ph';
+    return 'mckinleyhill@theabbasorchard.edu.ph';
+  }
+  const emailMap = {
+    'CBU': 'cebu@theabbasorchard.edu.ph',
+    'ALB': 'alabang@theabbasorchard.edu.ph',
+    'ANT': 'antipolo@theabbasorchard.edu.ph',
+    'BQC': 'calleindustria@theabbasorchard.edu.ph',
+    'GRH': 'greenhills@theabbasorchard.edu.ph',
+    'STR': 'carmelray@theabbasorchard.edu.ph',
+    'ILO': 'iloilo@theabbasorchard.edu.ph',
+    'MLV': 'admissions@theabbasorchard.edu.ph',
+    'SRG': 'admissions@theabbasorchard.edu.ph'
+  };
+  return emailMap[code] || 'admissions@theabbasorchard.edu.ph';
+}
+
 function getTuitionResponse(fullContext, campusInfo, isBisaya, isTagalog, parentName = 'Prospective Parent', currentText = '') {
   // Prioritize campus mentioned in currentText, then campusInfo, then fullContext
   let code = resolveCampusCode(currentText, null);
@@ -1241,53 +1271,36 @@ function getTuitionResponse(fullContext, campusInfo, isBisaya, isTagalog, parent
   }
   const campusData = TUITION_SCHEDULE_SY26_27[code] || TUITION_SCHEDULE_SY26_27['DVO'];
 
-  // Only match a specific single level if the user explicitly asked for a level/age in their current message;
-  // otherwise show the complete visual Campus Tuition Chart with the matched level highlighted if any!
+  // Only match a specific single level if the user explicitly asked for a level/age in their current message
   const matchedRate = matchTuitionRate(campusData.rates, currentText || fullContext);
   const askedSpecificInCurrent = Boolean(matchTuitionRate(campusData.rates, currentText));
 
-  const campusEmail = (campusInfo && campusInfo.email) ? campusInfo.email : 'admissions@theabbasorchard.edu.ph';
+  // Always resolve the exact designated campus email for the matched campus code
+  const campusEmail = resolveCampusEmail(code, currentText || fullContext);
 
   if (matchedRate && askedSpecificInCurrent) {
-    const memoryNote = matchedRate.hasMemoryBook ? ' (includes Memory Book ₱3,184.45)' : '';
-    const farmNote = matchedRate.hasFarm ? ' (includes Farm & Lab consumables)' : '';
+    const singleReply =
+      `SY 2026–2027 Annual Tuition Fee — ${campusData.name}\n\n` +
+      `• ${matchedRate.level} (${matchedRate.age}): ${formatPHP(matchedRate.whole)} / year\n\n` +
+      `Flexible payment plans (Annual, Semi-Annual, Quarterly, or Monthly) and sibling discounts (~5% for 2+ children) are available.\n\n` +
+      `For the full payment breakdown or to schedule a Campus Tour, you may reach our ${campusData.name} campus administrator at ${campusEmail}. Would you like to schedule a campus visit?\n` +
+      `<!-- DISPATCH: {"campus": "${campusData.name}", "to": "${campusEmail}", "subject": "Annual Tuition Inquiry SY 2026-2027 (${matchedRate.level})", "parentName": "${parentName}", "parentContact": "Captured via AI Session", "details": "Parent requested annual tuition for ${matchedRate.level} at ${campusData.name} (${formatPHP(matchedRate.whole)})."} -->`;
 
-    const singleChart =
-      `📊 **Official SY 2026–2027 Tuition Fee Chart — ${campusData.name}**\n` +
-      `👶 **Selected Level:** **${matchedRate.level}** *(${matchedRate.age})*\n\n` +
-      `| Payment Plan | Schedule & Terms | Amount |\n` +
-      `|---|---|---|\n` +
-      `| **Whole Year Tuition** | Full Academic Year${memoryNote}${farmNote} | **${formatPHP(matchedRate.whole)}** |\n` +
-      `| **15% Slot Reservation (DP)** | Locks slot (Mar 24 – Apr 13) | **${formatPHP(matchedRate.dp15)}** |\n` +
-      `| **1. Annual Plan** | Remaining 85% due Aug 7 (0% interest) | **${formatPHP(matchedRate.annualBal)}** |\n` +
-      `| **2. Semi-Annual Plan** | 2 payments: Aug 7 & Dec 7 | **${formatPHP(matchedRate.semiBal)} / sem** |\n` +
-      `| **3. Quarterly Plan** | 4 payments: Aug, Oct, Dec, Mar | **${formatPHP(matchedRate.qtrBal)} / qtr** |\n` +
-      `| **4. Monthly Plan** | 10 payments: every 7th (Aug–May) | **${formatPHP(matchedRate.moBal)} / mo** |\n\n` +
-      `👨‍👩‍👧‍👦 *Sibling Discount: ~5% off for 2+ enrolled children. All communal consumables included.*\n\n` +
-      `Would you like to schedule a **Campus Tour / Visit** with our campus administrator at **${campusData.name}** (${campusEmail}), or see the **full chart for all grade levels**?\n` +
-      `<!-- DISPATCH: {"campus": "${campusData.name}", "to": "${campusEmail}", "subject": "Tuition Chart Quote SY 2026-2027 (${matchedRate.level})", "parentName": "${parentName}", "parentContact": "Captured via AI Session", "details": "Parent requested tuition chart for ${matchedRate.level} at ${campusData.name} (${formatPHP(matchedRate.whole)})."} -->`;
-
-    return singleChart;
+    return singleReply;
   }
 
-  // Complete Visual Tuition Fee Chart across all levels for the campus
-  let summaryTable = `📊 **Official SY 2026–2027 Tuition Fee Chart — ${campusData.name}**\n\n` +
-                     `| Level / Program | Age Group | Whole Year | 15% Reservation DP | Annual Bal (Aug 7) | Semi-Annual (2x) | Quarterly (4x) | Monthly (10x) |\n` +
-                     `|---|---|---|---|---|---|---|---|\n`;
+  // Simplified Annual Tuition Fee list across all levels for the campus
+  let summaryList = `SY 2026–2027 Annual Tuition Fees — ${campusData.name}\n\n`;
   campusData.rates.forEach(r => {
-    const isHighlighted = matchedRate && matchedRate.level === r.level;
-    const lvlLabel = isHighlighted ? `👉 **${r.level}**` : `**${r.level}**`;
-    summaryTable += `| ${lvlLabel} | ${r.age} | **${formatPHP(r.whole)}** | ${formatPHP(r.dp15)} | ${formatPHP(r.annualBal)} | ${formatPHP(r.semiBal)} | ${formatPHP(r.qtrBal)} | **${formatPHP(r.moBal)}/mo** |\n`;
+    const cleanLevel = r.level.replace(/\s+/g, ' ').trim();
+    summaryList += `• ${cleanLevel} (${r.age}): ${formatPHP(r.whole)} / year\n`;
   });
 
-  summaryTable += `\n📌 **Key Notes:**\n` +
-                  `• **15% Down Payment:** Locks your child's slot (payable Mar 24 – Apr 13); deducted from Whole Year Fee.\n` +
-                  `• **Inclusions:** All communal consumables included (plus Memory Book for Casa 3, Gr 6 & Gr 12).\n` +
-                  `• **Sibling Privilege:** ~5% discount for families enrolling 2 or more children.\n\n` +
-                  `Would you like to schedule a **Campus Tour / Visit** with our campus administrator at **${campusData.name}** (${campusEmail})?\n` +
-                  `<!-- DISPATCH: {"campus": "${campusData.name}", "to": "${campusEmail}", "subject": "Tuition Summary Chart Request SY 2026-2027", "parentName": "${parentName}", "parentContact": "Captured via AI Session", "details": "Parent requested tuition fee chart for ${campusData.name}."} -->`;
+  summaryList += `\nFlexible payment plans (Annual, Semi-Annual, Quarterly, or Monthly) and sibling discounts (~5% for 2+ children) are available.\n\n` +
+    `For the full payment breakdown or to schedule a Campus Tour, please contact our ${campusData.name} campus administrator at ${campusEmail}. Would you like to schedule a campus visit?\n` +
+    `<!-- DISPATCH: {"campus": "${campusData.name}", "to": "${campusEmail}", "subject": "Annual Tuition Inquiry SY 2026-2027", "parentName": "${parentName}", "parentContact": "Captured via AI Session", "details": "Parent requested annual tuition fees for ${campusData.name}."} -->`;
 
-  return summaryTable;
+  return summaryList;
 }
 
 module.exports = {
