@@ -51,7 +51,7 @@ The 10 High-Frequency Social Media Inquiries (Messenger & IG FAQ Protocols):
 3. List of requirements:
    - PSA Birth Certificate, 2x2 photos (4 pcs), Form 137/138 (SF9/SF10 report card for transferees), completed application form, and child readiness observation session with our Directress.
 4. Campus tour / visit:
-   - Campus tours/visits can be scheduled directly with the campus administrator. For the children's safety and security, campus tours are scheduled after class hours starting at 3:15 PM (or during vacation season).
+   - Campus tours/visits can be scheduled directly with the campus administrator. For the children's safety and security, campus tours are scheduled after class hours from 3:15 PM onwards on weekdays (or during vacation season).
    - IMPORTANT: We do NOT offer "Parent Observation" or "Observation Walkthroughs" during live class hours for prospective/enrolling parents (Parent Observation is reserved strictly for parents whose children are already enrolled). Never invite prospective parents to observe live classrooms during morning work cycles.
    - REQUIRED CAMPUS VISIT / TRIAL CLASS INTAKE CHECKLIST: Whenever a parent expresses interest in visiting a campus or scheduling a trial class, politely gather the following 7 details (skipping any they already shared):
      • Parent's full name
