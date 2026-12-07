@@ -12,14 +12,14 @@ Heritage & Foundation:
   1. Infant Community (14 months – 3 years): Functional independence, motor refinement, expressive language.
   2. Casa dei Bambini (3 – 6 years / Pre-School & Kindergarten): Practical Life, Sensorial, Concrete Math beads, Language/Phonics, Cultural subjects.
   3. Elementary (6 – 12 years / Lower & Upper Elementary): Cosmic Education, collaborative scientific research, interconnected humanities, moral consciousness.
-  4. Erdkinder Adolescent Farm Boarding (12 – 18 years / Junior & Senior High): Located at Bukidnon La Granja Estates — land-based micro-economy, organic agriculture, animal stewardship, and academic rigor.
+  4. Erdkinder Adolescent Program (12 – 18 years / Junior & Senior High): Offered at Bukidnon La Granja Estates, Davao Mandug, and Cebu — a day-school land-based Montessori adolescent program combining organic agriculture, animal stewardship, micro-economy, and academic rigor. IMPORTANT: We do NOT offer boarding or dormitories — students do NOT stay or sleep overnight at the school.
 
 Official Campus Directory & Direct Routing:
-1. Bukidnon - La Granja Estates: lagranja@theabbasorchard.edu.ph | (0917) 508 2668 (IC, Casa, Elementary, Erdkinder Farm Boarding)
+1. Bukidnon - La Granja Estates: lagranja@theabbasorchard.edu.ph | (0917) 508 2668 (IC, Casa, Elementary, Erdkinder Adolescent Program — day school, no boarding)
 2. Cagayan de Oro - Alwana: alwana@theabbasorchard.edu.ph | (0917) 707 2668 (IC, Casa, Elementary)
 3. Davao City - Obrero Campus: obrero@theabbasorchard.edu.ph | 09175079990 / (0917) 507 9990 (IC, Casa, Elementary)
-4. Davao City - Mandug Campus: mandug@theabbasorchard.edu.ph | 09175079077 / (0917) 507 9077 (Elementary, Erdkinder Adolescent)
-5. Cebu City - Magsaysay & Tandang Sora: cebu@theabbasorchard.edu.ph | (0917) 321 2668 (IC, Casa, Elementary)
+4. Davao City - Mandug Campus: mandug@theabbasorchard.edu.ph | 09175079077 / (0917) 507 9077 (Elementary, Erdkinder Adolescent Program)
+5. Cebu City - Magsaysay & Tandang Sora: cebu@theabbasorchard.edu.ph | (0917) 321 2668 (IC, Casa, Elementary, Erdkinder Adolescent Program)
 6. Iloilo - Sta. Barbara Heights: iloilo@theabbasorchard.edu.ph | (0917) 322 2668 (Casa, Elementary)
 7. Taguig - BGC McKinley Hill: mckinleyhill@theabbasorchard.edu.ph | (0917) 854 2668 (IC, Casa, Elementary)
 8. Taguig - Bayani Road: bayani@theabbasorchard.edu.ph | (0917) 854 2669 (Casa, Elementary)
@@ -205,7 +205,9 @@ module.exports = async function handler(req, res) {
         } else if (hasTagalogCheck) {
           rawResponse = `Magandang araw po! Ikinalulugod po naming ibahagi ang opisyal na SY 2026–2027 Tuition Fee Chart.\n\nDahil bahagyang magkakaiba po ang rates bawat campus, aling campus po ng The Abba's Orchard ang inyong tinitingnan?\n• Metro Manila & South Luzon: Taguig (BGC McKinley Hill & Bayani Rd), Alabang (Filinvest), Greenhills, Antipolo, QC (Bridgetowne), Canlubang (Carmelray Laguna)\n• Visayas: Cebu City (Magsaysay & Tandang Sora), Iloilo (Sta. Barbara)\n• Mindanao: Cagayan de Oro (Alwana), Davao (Obrero & Mandug), Bukidnon (La Granja), Sarangani — Alabel (Avia Estate)\n\nPakibahagi lang po ang target campus at edad o grade level ng inyong anak para maipadala po namin ang eksaktong tuition breakdown!`;
         } else {
-          rawResponse = `Good morning! We would be happy to share the official SY 2026–2027 Tuition Fee Chart with you.\n\nSince tuition rates vary slightly by location, which campus of The Abba's Orchard are you inquiring for?\n• Metro Manila & South Luzon: Taguig (BGC McKinley Hill & Bayani Rd), Alabang (Filinvest), Greenhills, Antipolo, Quezon City (Bridgetowne), Canlubang (Carmelray Laguna)\n• Visayas: Cebu City (Magsaysay & Tandang Sora), Iloilo (Sta. Barbara)\n• Mindanao: Cagayan de Oro (Alwana), Davao (Obrero & Mandug), Bukidnon (La Granja), Sarangani — Alabel (Avia Estate)\n\nPlease let us know your preferred campus and your child's age or grade level so I can share the exact fee schedule right away!`;
+          const phHour = parseInt(new Date().toLocaleString('en-US', { timeZone: 'Asia/Manila', hour: 'numeric', hour12: false }), 10);
+          const phGreeting = phHour < 12 ? 'Good morning!' : (phHour < 18 ? 'Good afternoon!' : 'Good evening!');
+          rawResponse = `${phGreeting} I'm happy to share our official SY 2026–2027 Tuition Fee Chart with you.\n\nSince tuition rates vary slightly by location, which campus of The Abba's Orchard are you inquiring for?\n• Metro Manila & South Luzon: Taguig (BGC McKinley Hill & Bayani Rd), Alabang (Filinvest), Greenhills, Antipolo, Quezon City (Bridgetowne), Canlubang (Carmelray Laguna)\n• Visayas: Cebu City (Magsaysay & Tandang Sora), Iloilo (Sta. Barbara)\n• Mindanao: Cagayan de Oro (Alwana), Davao (Obrero & Mandug), Bukidnon (La Granja), Sarangani — Alabel (Avia Estate)\n\nPlease let us know your preferred campus and your child's age or grade level so I can share the exact fee schedule right away!`;
         }
       }
     }
@@ -227,7 +229,7 @@ module.exports = async function handler(req, res) {
             contents: contents,
             generationConfig: {
               temperature: 0.4,
-              maxOutputTokens: 800
+              maxOutputTokens: 2048
             }
           }, { timeout: 8000 });
 
@@ -303,12 +305,14 @@ module.exports = async function handler(req, res) {
       } catch (e) {}
     }
 
-    // Strict Language Mirroring Guard: If user asked in English, enforce English greeting starting with "Good morning!"
+    // Strict Language Mirroring Guard: If user asked in English, enforce time-aware English greeting
     const userLower = (message || '').toLowerCase();
     const hasBisayaKeywords = /\b(maayong|adlaw|buntag|hapon|gabii|pila|tagpila|unsa|unsaon|naa|kamo|ninyo|kanus-a|asa|taga|daghan|salamat kaayo)\b/i.test(userLower);
     const hasTagalogKeywords = /\b(magkano|paano|saan|kailan|meron|\bpo\b|\bopo\b|kumusta|ano po|salamat po)\b/i.test(userLower);
     if (!hasBisayaKeywords && !hasTagalogKeywords) {
-      cleanText = cleanText.trim().replace(/^\s*(?:maayong\s+(?:adlaw|buntag|hapon|gabii)|good\s+day)[!,.\s]*/i, 'Good morning! ').trim();
+      const phHourNow = parseInt(new Date().toLocaleString('en-US', { timeZone: 'Asia/Manila', hour: 'numeric', hour12: false }), 10);
+      const timeGreeting = phHourNow < 12 ? 'Good morning! ' : (phHourNow < 18 ? 'Good afternoon! ' : 'Good evening! ');
+      cleanText = cleanText.trim().replace(/^\s*(?:maayong\s+(?:adlaw|buntag|hapon|gabii)|good\s+day)[!,.\s]*/i, timeGreeting).trim();
     }
 
     // Enforce official school honorifics: Sir / Miss (never Mommy/Daddy)
