@@ -29,7 +29,8 @@ Official Campus Directory & Direct Routing:
 12. Quezon City - Calle Industria (Bridgetowne): calleindustria@theabbasorchard.edu.ph | (0917) 858 2668 (IC, Casa, Elementary)
 13. Canlubang - Carmelray Laguna: carmelray@theabbasorchard.edu.ph | (0917) 859 2668 (Casa, Elementary)
 14. Cavite - Vermosa (Upcoming Flagship Campus — Opening 2027): admissions@theabbasorchard.edu.ph (2.3-hectare flagship Luzon K-12 Montessori farm campus in partnership with Ayala Land along Daang Hari, Imus, Cavite — will offer Infant Community, Casa, Elementary, and Erdkinder Adolescent programs, plus a planned AMI Training Center). For families needing immediate enrollment for SY 2026-2027 while Vermosa is being prepared, nearest active campuses are Alabang (Filinvest City — IC, Casa, Elementary) and Canlubang (Carmelray Laguna — Casa, Elementary).
-15. Sarangani - Alabel (Avia Estate): admissions@theabbasorchard.edu.ph (Mindanao campus located at Avia Estate, Alabel, Sarangani).
+15. Sarangani - Alabel (Avia Estate): sarangani@theabbasorchard.edu.ph | 0917-190-9849 (Infant Community, Casa, Elementary)
+Official Website: https://theabbasorchard.edu.ph/ | Full Campus & Programs Directory: https://theabbasorchard.edu.ph/about/campus/all
 Central Admissions: admissions@theabbasorchard.edu.ph | Accounting Desk: Ms. Roxane (accounting@theabbasorchard.edu.ph)
 
 Deep Pedagogical & Institutional Knowledge:
@@ -447,7 +448,7 @@ function resolveActiveCampusInfo(currentText, historyArray = [], preferredCampus
     { keys: ['calle industria', 'bridgetowne', 'quezon city', 'qc'], info: { name: "Quezon City — Bridgetowne / Calle Industria", email: "calleindustria@theabbasorchard.edu.ph", phone: "(0917) 858 2668", isSpecific: true } },
     { keys: ['carmelray', 'canlubang', 'laguna', 'sta. rosa', 'santa rosa'], info: { name: "Canlubang — Carmelray Laguna Campus", email: "carmelray@theabbasorchard.edu.ph", phone: "(0917) 859 2668", isSpecific: true } },
     { keys: ['vermosa', 'daang hari', 'imus', 'cavite'], info: { name: "Cavite — Vermosa Campus (Opening 2027)", email: "admissions@theabbasorchard.edu.ph", phone: "(0917) 855 2668", isSpecific: true, isUpcoming: true } },
-    { keys: ['sarangani', 'alabel', 'avia estate', 'avia', 'gensan', 'general santos'], info: { name: "Sarangani Campus — Alabel (Avia Estate)", email: "admissions@theabbasorchard.edu.ph", phone: "", isSpecific: true } }
+    { keys: ['sarangani', 'alabel', 'avia estate', 'avia', 'gensan', 'general santos'], info: { name: "Sarangani Campus — Alabel (Avia Estate)", email: "sarangani@theabbasorchard.edu.ph", phone: "0917-190-9849", isSpecific: true } }
   ];
 
   const findLatestInString = (str) => {
