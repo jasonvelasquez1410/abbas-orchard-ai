@@ -2,8 +2,11 @@ const axios = require('axios');
 const { generateAIResponse } = require('../ai-agent');
 const { dispatchLead } = require('./_dispatcher');
 
-// In-memory conversation session history per Facebook sender PSID (warm lambda cache)
+// In-memory conversation session history per Facebook/IG sender ID (warm lambda cache)
 const messengerSessions = new Map();
+// Deduplication cache to prevent duplicate replies when users tap an ad button repeatedly
+const recentMessageMap = new Map();
+const processedMids = new Set();
 
 /**
  * Meta Graph API Version
@@ -78,6 +81,27 @@ module.exports = async function handler(req, res) {
             }
 
             if (!incomingText) continue;
+
+            // Deduplicate: skip identical Meta message IDs or rapid repeated taps (within 15 seconds)
+            const msgMid = webhookEvent.message?.mid;
+            if (msgMid && processedMids.has(msgMid)) {
+              console.log(`ℹ️ Skipping duplicate webhook delivery for mid: ${msgMid}`);
+              continue;
+            }
+            if (msgMid) {
+              processedMids.add(msgMid);
+              if (processedMids.size > 500) processedMids.clear();
+            }
+
+            const dedupeKey = `${channelKey}:${senderPsid}`;
+            const normalizedIncoming = incomingText.trim().toLowerCase();
+            const prevMsg = recentMessageMap.get(dedupeKey);
+            const nowMs = Date.now();
+            if (prevMsg && prevMsg.text === normalizedIncoming && (nowMs - prevMsg.time) < 15000) {
+              console.log(`ℹ️ Skipping rapid duplicate message from ${senderPsid}: "${incomingText}"`);
+              continue;
+            }
+            recentMessageMap.set(dedupeKey, { text: normalizedIncoming, time: nowMs });
 
             console.log(`📩 [${channelLabel} INCOMING] From ID: ${senderPsid} | Message: "${incomingText}"`);
 
