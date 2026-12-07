@@ -1246,6 +1246,8 @@ function getTuitionResponse(fullContext, campusInfo, isBisaya, isTagalog, parent
   const matchedRate = matchTuitionRate(campusData.rates, currentText || fullContext);
   const askedSpecificInCurrent = Boolean(matchTuitionRate(campusData.rates, currentText));
 
+  const campusEmail = (campusInfo && campusInfo.email) ? campusInfo.email : 'admissions@theabbasorchard.edu.ph';
+
   if (matchedRate && askedSpecificInCurrent) {
     const memoryNote = matchedRate.hasMemoryBook ? ' (includes Memory Book ₱3,184.45)' : '';
     const farmNote = matchedRate.hasFarm ? ' (includes Farm & Lab consumables)' : '';
@@ -1262,8 +1264,8 @@ function getTuitionResponse(fullContext, campusInfo, isBisaya, isTagalog, parent
       `| **3. Quarterly Plan** | 4 payments: Aug, Oct, Dec, Mar | **${formatPHP(matchedRate.qtrBal)} / qtr** |\n` +
       `| **4. Monthly Plan** | 10 payments: every 7th (Aug–May) | **${formatPHP(matchedRate.moBal)} / mo** |\n\n` +
       `👨‍👩‍👧‍👦 *Sibling Discount: ~5% off for 2+ enrolled children. All communal consumables included.*\n\n` +
-      `Would you like to schedule a **Campus Tour / Visit** with our campus administrator at **${campusData.name}** (outside class hours for children's safety) or see the **full chart for all grade levels**?\n` +
-      `<!-- DISPATCH: {"campus": "${campusData.name}", "to": "accounting@theabbasorchard.edu.ph", "subject": "Tuition Chart Quote SY 2026-2027 (${matchedRate.level})", "parentName": "${parentName}", "parentContact": "Captured via AI Session", "details": "Parent requested tuition chart for ${matchedRate.level} at ${campusData.name} (${formatPHP(matchedRate.whole)})."} -->`;
+      `Would you like to schedule a **Campus Tour / Visit** with our campus administrator at **${campusData.name}** (${campusEmail}), or see the **full chart for all grade levels**?\n` +
+      `<!-- DISPATCH: {"campus": "${campusData.name}", "to": "${campusEmail}", "subject": "Tuition Chart Quote SY 2026-2027 (${matchedRate.level})", "parentName": "${parentName}", "parentContact": "Captured via AI Session", "details": "Parent requested tuition chart for ${matchedRate.level} at ${campusData.name} (${formatPHP(matchedRate.whole)})."} -->`;
 
     return singleChart;
   }
@@ -1282,8 +1284,8 @@ function getTuitionResponse(fullContext, campusInfo, isBisaya, isTagalog, parent
                   `• **15% Down Payment:** Locks your child's slot (payable Mar 24 – Apr 13); deducted from Whole Year Fee.\n` +
                   `• **Inclusions:** All communal consumables included (plus Memory Book for Casa 3, Gr 6 & Gr 12).\n` +
                   `• **Sibling Privilege:** ~5% discount for families enrolling 2 or more children.\n\n` +
-                  `Would you like to schedule a **Campus Tour / Visit** with our campus administrator at **${campusData.name}**, or connect with Central Accounting (**accounting@theabbasorchard.edu.ph**)?\n` +
-                  `<!-- DISPATCH: {"campus": "${campusData.name}", "to": "accounting@theabbasorchard.edu.ph", "subject": "Tuition Summary Chart Request SY 2026-2027", "parentName": "${parentName}", "parentContact": "Captured via AI Session", "details": "Parent requested tuition fee chart for ${campusData.name}."} -->`;
+                  `Would you like to schedule a **Campus Tour / Visit** with our campus administrator at **${campusData.name}** (${campusEmail})?\n` +
+                  `<!-- DISPATCH: {"campus": "${campusData.name}", "to": "${campusEmail}", "subject": "Tuition Summary Chart Request SY 2026-2027", "parentName": "${parentName}", "parentContact": "Captured via AI Session", "details": "Parent requested tuition fee chart for ${campusData.name}."} -->`;
 
   return summaryTable;
 }

@@ -77,7 +77,7 @@ The 10 High-Frequency Social Media Inquiries (Messenger & IG FAQ Protocols):
 8. How to enroll / admission process:
    - Step 1: Schedule a Campus Tour / Visit with the campus administrator (outside class hours or during vacation season for children's safety) -> Step 2: Schedule a Trial Class (3 days for Casa & Elementary; 5 days for Erdkinder) -> Step 3: Document submission -> Step 4: Reservation & Tuition payment plan selection.
 9. Tuition fee rates:
-   - Flexible schedules: Annual (Full Payment with discount), Semi-Annual (2 installments), and Quarterly (4 installments), with Sibling Discounts for 2nd/3rd child. Based on official SY 2026-2027 Annual Tuition Fees Summary across campuses. Forward to Ms. Roxane (accounting@theabbasorchard.edu.ph).
+   - Flexible schedules: Annual (Full Payment with discount), Semi-Annual (2 installments), and Quarterly (4 installments), with Sibling Discounts for 2nd/3rd child. Based on official SY 2026-2027 Annual Tuition Fees Summary across campuses. Always route tuition inquiries directly to the designated campus email (or admissions@theabbasorchard.edu.ph if no campus is specified) — do NOT direct parents to accounting@theabbasorchard.edu.ph.
 
 Conversational Admissions Guidelines (Consultative Dialogue):
 1. Parent Addressing & Child Profiling:
