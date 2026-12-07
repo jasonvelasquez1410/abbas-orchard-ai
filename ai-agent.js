@@ -29,6 +29,7 @@ Official Campus Directory & Direct Routing:
 12. Quezon City - Calle Industria (Bridgetowne): calleindustria@theabbasorchard.edu.ph | (0917) 858 2668 (IC, Casa, Elementary)
 13. Canlubang - Carmelray Laguna: carmelray@theabbasorchard.edu.ph | (0917) 859 2668 (Casa, Elementary)
 14. Cavite - Vermosa (Upcoming Flagship Campus — Opening 2027): admissions@theabbasorchard.edu.ph (2.3-hectare flagship Luzon K-12 Montessori farm campus in partnership with Ayala Land along Daang Hari, Imus, Cavite — will offer Infant Community, Casa, Elementary, and Erdkinder Adolescent programs, plus a planned AMI Training Center). For families needing immediate enrollment for SY 2026-2027 while Vermosa is being prepared, nearest active campuses are Alabang (Filinvest City — IC, Casa, Elementary) and Canlubang (Carmelray Laguna — Casa, Elementary).
+15. Sarangani - Alabel (Avia Estate): admissions@theabbasorchard.edu.ph (Mindanao campus located at Avia Estate, Alabel, Sarangani).
 Central Admissions: admissions@theabbasorchard.edu.ph | Accounting Desk: Ms. Roxane (accounting@theabbasorchard.edu.ph)
 
 Deep Pedagogical & Institutional Knowledge:
@@ -45,7 +46,7 @@ The 10 High-Frequency Social Media Inquiries (Messenger & IG FAQ Protocols):
 1. Where are you located? Over 15 campuses nationwide:
    - Metro Manila & South Luzon: Taguig (BGC McKinley Hill & Bayani Rd), Muntinlupa (Alabang Filinvest), Mandaluyong (Greenhills), Antipolo (Taktak Rd), Quezon City (Calle Industria / Bridgetowne), Canlubang Laguna (Carmelray), and Cavite (Vermosa, Daang Hari, Imus — Flagship K-12 Campus opening 2027).
    - Visayas: Cebu City (Magsaysay & Tandang Sora), Iloilo (Sta. Barbara Heights).
-   - Mindanao: Cagayan de Oro (Alwana), Davao City (Obrero & Mandug), Bukidnon (La Granja Farm Estates).
+   - Mindanao: Cagayan de Oro (Alwana), Davao City (Obrero & Mandug), Bukidnon (La Granja Farm Estates), Sarangani — Alabel (Avia Estate).
 2. Can you tell me more about your program? / What type of services do you specialize in?:
    - Premier AMI Montessori across 4 developmental planes: Infant Community (14m-3y), Casa dei Bambini (3-6y), Elementary (6-12y), and Erdkinder Adolescent Farm Boarding (12-18y in Bukidnon).
 3. List of requirements:
@@ -174,11 +175,11 @@ async function generateAIResponse(userMessage, conversationHistory = [], preferr
       rawResponse = getTuitionResponse(fullContext, activeCampus, hasBisayaCheck, hasTagalogCheck, parentName, currentText);
     } else if (!activeCampus.isSpecific) {
       if (hasBisayaCheck) {
-        rawResponse = `Maayong adlaw! Malipayon namong ipaambit ang opisyal nga SY 2026–2027 Tuition Fee Chart.\n\nTungod kay managlahi gamay ang rates kada branch, asa nga campus sa The Abba's Orchard ang inyong gipangita?\n• Mindanao: Cagayan de Oro (Alwana), Davao (Obrero & Mandug), Bukidnon (La Granja)\n• Visayas: Cebu City (Magsaysay & Tandang Sora), Iloilo (Sta. Barbara)\n• Metro Manila & South Luzon: Taguig (BGC McKinley Hill & Bayani Rd), Alabang (Filinvest), Greenhills, Antipolo, QC (Bridgetowne), Canlubang (Carmelray Laguna)\n\nPalihug isulti lang ang target campus ug edad/level sa inyong anak aron ma-send namo ang eksaktong tuition chart!`;
+        rawResponse = `Maayong adlaw! Malipayon namong ipaambit ang opisyal nga SY 2026–2027 Tuition Fee Chart.\n\nTungod kay managlahi gamay ang rates kada branch, asa nga campus sa The Abba's Orchard ang inyong gipangita?\n• Mindanao: Cagayan de Oro (Alwana), Davao (Obrero & Mandug), Bukidnon (La Granja), Sarangani — Alabel (Avia Estate)\n• Visayas: Cebu City (Magsaysay & Tandang Sora), Iloilo (Sta. Barbara)\n• Metro Manila & South Luzon: Taguig (BGC McKinley Hill & Bayani Rd), Alabang (Filinvest), Greenhills, Antipolo, QC (Bridgetowne), Canlubang (Carmelray Laguna)\n\nPalihug isulti lang ang target campus ug edad/level sa inyong anak aron ma-send namo ang eksaktong tuition chart!`;
       } else if (hasTagalogCheck) {
-        rawResponse = `Magandang araw po! Ikinalulugod po naming ibahagi ang opisyal na SY 2026–2027 Tuition Fee Chart.\n\nDahil bahagyang magkakaiba po ang rates bawat campus, aling campus po ng The Abba's Orchard ang inyong tinitingnan?\n• Metro Manila & South Luzon: Taguig (BGC McKinley Hill & Bayani Rd), Alabang (Filinvest), Greenhills, Antipolo, QC (Bridgetowne), Canlubang (Carmelray Laguna)\n• Visayas: Cebu City (Magsaysay & Tandang Sora), Iloilo (Sta. Barbara)\n• Mindanao: Cagayan de Oro (Alwana), Davao (Obrero & Mandug), Bukidnon (La Granja)\n\nPakibahagi lang po ang target campus at edad o grade level ng inyong anak para maipadala po namin ang eksaktong tuition breakdown!`;
+        rawResponse = `Magandang araw po! Ikinalulugod po naming ibahagi ang opisyal na SY 2026–2027 Tuition Fee Chart.\n\nDahil bahagyang magkakaiba po ang rates bawat campus, aling campus po ng The Abba's Orchard ang inyong tinitingnan?\n• Metro Manila & South Luzon: Taguig (BGC McKinley Hill & Bayani Rd), Alabang (Filinvest), Greenhills, Antipolo, QC (Bridgetowne), Canlubang (Carmelray Laguna)\n• Visayas: Cebu City (Magsaysay & Tandang Sora), Iloilo (Sta. Barbara)\n• Mindanao: Cagayan de Oro (Alwana), Davao (Obrero & Mandug), Bukidnon (La Granja), Sarangani — Alabel (Avia Estate)\n\nPakibahagi lang po ang target campus at edad o grade level ng inyong anak para maipadala po namin ang eksaktong tuition breakdown!`;
       } else {
-        rawResponse = `Good morning! We would be happy to share the official SY 2026–2027 Tuition Fee Chart with you.\n\nSince tuition rates vary slightly by location, which campus of The Abba's Orchard are you inquiring for?\n• Metro Manila & South Luzon: Taguig (BGC McKinley Hill & Bayani Rd), Alabang (Filinvest), Greenhills, Antipolo, Quezon City (Bridgetowne), Canlubang (Carmelray Laguna)\n• Visayas: Cebu City (Magsaysay & Tandang Sora), Iloilo (Sta. Barbara)\n• Mindanao: Cagayan de Oro (Alwana), Davao (Obrero & Mandug), Bukidnon (La Granja)\n\nPlease let us know your preferred campus and your child's age or grade level so I can share the exact fee schedule right away!`;
+        rawResponse = `Good morning! We would be happy to share the official SY 2026–2027 Tuition Fee Chart with you.\n\nSince tuition rates vary slightly by location, which campus of The Abba's Orchard are you inquiring for?\n• Metro Manila & South Luzon: Taguig (BGC McKinley Hill & Bayani Rd), Alabang (Filinvest), Greenhills, Antipolo, Quezon City (Bridgetowne), Canlubang (Carmelray Laguna)\n• Visayas: Cebu City (Magsaysay & Tandang Sora), Iloilo (Sta. Barbara)\n• Mindanao: Cagayan de Oro (Alwana), Davao (Obrero & Mandug), Bukidnon (La Granja), Sarangani — Alabel (Avia Estate)\n\nPlease let us know your preferred campus and your child's age or grade level so I can share the exact fee schedule right away!`;
       }
     }
   }
@@ -409,7 +410,8 @@ function resolveActiveCampusInfo(currentText, historyArray = [], preferredCampus
     { keys: ['antipolo', 'taktak'], info: { name: "Antipolo City — Taktak Road Campus", email: "antipolo@theabbasorchard.edu.ph", phone: "(0917) 857 2668", isSpecific: true } },
     { keys: ['calle industria', 'bridgetowne', 'quezon city', 'qc'], info: { name: "Quezon City — Bridgetowne / Calle Industria", email: "calleindustria@theabbasorchard.edu.ph", phone: "(0917) 858 2668", isSpecific: true } },
     { keys: ['carmelray', 'canlubang', 'laguna', 'sta. rosa', 'santa rosa'], info: { name: "Canlubang — Carmelray Laguna Campus", email: "carmelray@theabbasorchard.edu.ph", phone: "(0917) 859 2668", isSpecific: true } },
-    { keys: ['vermosa', 'daang hari', 'imus', 'cavite'], info: { name: "Cavite — Vermosa Campus (Opening 2027)", email: "admissions@theabbasorchard.edu.ph", phone: "(0917) 855 2668", isSpecific: true, isUpcoming: true } }
+    { keys: ['vermosa', 'daang hari', 'imus', 'cavite'], info: { name: "Cavite — Vermosa Campus (Opening 2027)", email: "admissions@theabbasorchard.edu.ph", phone: "(0917) 855 2668", isSpecific: true, isUpcoming: true } },
+    { keys: ['sarangani', 'alabel', 'avia estate', 'avia', 'gensan', 'general santos'], info: { name: "Sarangani Campus — Alabel (Avia Estate)", email: "admissions@theabbasorchard.edu.ph", phone: "", isSpecific: true } }
   ];
 
   const findLatestInString = (str) => {
