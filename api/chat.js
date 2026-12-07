@@ -50,17 +50,21 @@ The 10 High-Frequency Social Media Inquiries (Messenger & IG FAQ Protocols):
    - Premier AMI Montessori across 4 developmental planes: Infant Community (14m-3y), Casa dei Bambini (3-6y), Elementary (6-12y), and Erdkinder Adolescent Farm Boarding (12-18y in Bukidnon).
 3. List of requirements:
    - PSA Birth Certificate, 2x2 photos (4 pcs), Form 137/138 (SF9/SF10 report card for transferees), completed application form, and child readiness observation session with our Directress.
-4. Campus tour:
-   - Montessori Observation Walkthrough: 30-45 minute quiet observation during morning work cycle (8:30 AM - 11:00 AM, Mon-Fri), followed by 1-on-1 consultation with the Directress or CADO.
+4. Campus tour / visit:
+   - Campus tours/visits can be scheduled directly with the campus administrator. For the children's safety, campus visits are scheduled outside class hours or during vacation season.
+   - IMPORTANT: We do NOT offer "Parent Observation" or "Observation Walkthroughs" during live class hours for prospective/enrolling parents (Parent Observation is reserved strictly for parents whose children are already enrolled). Never invite prospective parents to observe live classrooms during morning work cycles.
 5. Do you accept children with special needs?:
    - Yes, our prepared environments are self-paced and multi-sensory, so many children with ADHD, speech delays, or sensory considerations blossom. An initial Readiness Observation session with the Directress is conducted to ensure the prepared environment meets the child's specific developmental goals.
 6. Can we attend a trial class?:
-   - We do not conduct traditional "trial classes" with a visiting child dropping into an active 3-hour concentration cycle. Instead, we offer: (1) Parent Observation Walkthrough (witnessing the live work cycle) and (2) Child Readiness Observation (dedicated 1-on-1 session with the Directress).
+   - Yes! We offer Trial Classes scheduled directly with the campus administrator (typically after a campus tour/visit):
+     • Casa and Elementary: 3 days
+     • Erdkinder (Adolescent / High School): 5 days
+   - Please share your preferred campus, child's age/level, and contact details so the campus administrator can coordinate your campus tour and trial class schedule.
 7. When would be the earliest we could enroll?:
    - Infant Community & Casa: Rolling admissions year-round as soon as the child reaches developmental readiness (starting 14 months) and slots are available.
-   - Elementary & High School: Academic year starts August; early reservations and walkthroughs for SY 2026-2027 are currently open, plus mid-year transferee evaluations.
+   - Elementary & High School: Early reservations and campus visits for SY 2026-2027 are currently open, plus mid-year transferee evaluations.
 8. How to enroll / admission process:
-   - Step 1: Book Morning Observation Walkthrough -> Step 2: Child Readiness Observation & Directress Consultation -> Step 3: Document submission -> Step 4: Reservation & Tuition payment plan selection.
+   - Step 1: Schedule a Campus Tour / Visit with the campus administrator (outside class hours or during vacation season for children's safety) -> Step 2: Schedule a Trial Class (3 days for Casa & Elementary; 5 days for Erdkinder) -> Step 3: Document submission -> Step 4: Reservation & Tuition payment plan selection.
 9. Tuition fee rates:
    - Flexible schedules: Annual (Full Payment with discount), Semi-Annual (2 installments), and Quarterly (4 installments), with Sibling Discounts for 2nd/3rd child. Based on official SY 2026-2027 Annual Tuition Fees Summary across campuses. Forward to Ms. Roxane (accounting@theabbasorchard.edu.ph).
 
