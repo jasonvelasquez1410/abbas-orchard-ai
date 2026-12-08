@@ -7,6 +7,9 @@ const messengerSessions = new Map();
 // Deduplication cache to prevent duplicate replies when users tap an ad button repeatedly
 const recentMessageMap = new Map();
 const processedMids = new Set();
+// Human takeover map: silences AI for 24 hours when a human admin replies via Meta Business Suite
+const humanTakeoverMap = new Map();
+const HUMAN_TAKEOVER_MS = 24 * 60 * 60 * 1000;
 
 /**
  * Meta Graph API Version
@@ -66,14 +69,30 @@ module.exports = async function handler(req, res) {
       try {
         for (const entry of body.entry || []) {
           for (const webhookEvent of entry.messaging || []) {
-            // Ignore echoes (messages sent by the page/IG itself or Meta Business Suite automated greetings)
+            // Detect human admin takeover via is_echo (messages sent by Page/IG staff without our bot's app_id)
             if (webhookEvent.message?.is_echo) {
-              console.log(`ℹ️ Skipping echo message originating from ${channelLabel} itself.`);
+              const recipientId = webhookEvent.recipient?.id;
+              const isSentByBot = Boolean(webhookEvent.message?.app_id);
+              if (!isSentByBot && recipientId) {
+                const takeoverKey = `${channelKey}:${recipientId}`;
+                humanTakeoverMap.set(takeoverKey, Date.now());
+                console.log(`🙋 [HUMAN TAKEOVER] Admin replied to ${recipientId} on ${channelLabel} — AI silenced for 24h.`);
+              } else {
+                console.log(`ℹ️ Skipping bot echo message on ${channelLabel}.`);
+              }
               continue;
             }
 
             const senderPsid = webhookEvent.sender?.id;
             if (!senderPsid) continue;
+
+            // Respect Human Takeover: if an admin replied in this thread within the last 24h, stay silent
+            const takeoverKey = `${channelKey}:${senderPsid}`;
+            const takeoverTime = humanTakeoverMap.get(takeoverKey);
+            if (takeoverTime && (Date.now() - takeoverTime) < HUMAN_TAKEOVER_MS) {
+              console.log(`🤫 [AI SILENCED - HUMAN TAKEOVER] Skipping auto-reply for ${senderPsid} (admin active).`);
+              continue;
+            }
 
             // Extract text from standard message, quick reply, or postback button
             let incomingText = null;
@@ -119,10 +138,13 @@ module.exports = async function handler(req, res) {
                 await sendGraphAction(senderPsid, activeAccessToken, 'typing_on');
               }
 
-              // 2. Retrieve or initialize multi-turn conversation history
+              // 2. Retrieve or hydrate multi-turn conversation history (survives Vercel cold starts)
               const sessionKey = `${channelKey}:${senderPsid}`;
               if (!messengerSessions.has(sessionKey)) {
-                messengerSessions.set(sessionKey, []);
+                const hydrated = !isInstagram
+                  ? await fetchRecentMessengerHistory(senderPsid, activeAccessToken)
+                  : [];
+                messengerSessions.set(sessionKey, hydrated);
               }
               const history = messengerSessions.get(sessionKey);
 
@@ -170,6 +192,41 @@ module.exports = async function handler(req, res) {
 
   return res.status(405).send('Method Not Allowed');
 };
+
+/**
+ * Hydrates recent conversation turns from Meta Graph API so serverless cold starts
+ * never lose context (campus, child's age, etc.) mid-conversation.
+ */
+async function fetchRecentMessengerHistory(senderPsid, token) {
+  try {
+    const resp = await axios.get(
+      `https://graph.facebook.com/${GRAPH_API_VERSION}/me/conversations`,
+      {
+        params: {
+          user_id: senderPsid,
+          fields: 'messages.limit(10){message,from}',
+          access_token: token
+        },
+        timeout: 4000
+      }
+    );
+    const messages = resp.data?.data?.[0]?.messages?.data || [];
+    if (!messages.length) return [];
+
+    // Graph API returns newest-first; reverse to chronological order and exclude the latest incoming message
+    const ordered = messages.slice(1).reverse();
+    return ordered
+      .filter(m => m && m.message && m.message.trim())
+      .map(m => ({
+        role: m.from?.id === senderPsid ? 'user' : 'model',
+        content: m.message.trim()
+      }))
+      .slice(-10);
+  } catch (err) {
+    console.warn('⚠️ Could not hydrate Messenger history from Graph API:', err.response?.data?.error?.message || err.message);
+    return [];
+  }
+}
 
 /**
  * Send Messenger typing or mark_seen actions
