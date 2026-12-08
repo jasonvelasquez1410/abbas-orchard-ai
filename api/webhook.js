@@ -42,6 +42,13 @@ module.exports = async function handler(req, res) {
   // POST: Incoming Messenger Event Processor
   // --------------------------------------------------------------------------
   if (req.method === 'POST') {
+    // Emergency / Maintenance Pause Switch — keeps Meta webhook healthy (200 OK) without sending AI replies
+    const isAiPaused = process.env.AI_MESSENGER_PAUSED !== 'false';
+    if (isAiPaused) {
+      console.log('⏸️ [MESSENGER AI PAUSED] Event received and acknowledged silently while AI is paused for updates.');
+      return res.status(200).send('EVENT_RECEIVED');
+    }
+
     const body = req.body;
 
     if (body && (body.object === 'page' || body.object === 'instagram')) {
