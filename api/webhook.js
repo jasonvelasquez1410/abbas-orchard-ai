@@ -45,8 +45,8 @@ module.exports = async function handler(req, res) {
   // POST: Incoming Messenger Event Processor
   // --------------------------------------------------------------------------
   if (req.method === 'POST') {
-    // Emergency / Maintenance Pause Switch — keeps Meta webhook healthy (200 OK) without sending AI replies
-    const isAiPaused = process.env.AI_MESSENGER_PAUSED !== 'false';
+    // Emergency / Maintenance Pause Switch — set AI_MESSENGER_PAUSED=true in Vercel env to pause
+    const isAiPaused = process.env.AI_MESSENGER_PAUSED === 'true';
     if (isAiPaused) {
       console.log('⏸️ [MESSENGER AI PAUSED] Event received and acknowledged silently while AI is paused for updates.');
       return res.status(200).send('EVENT_RECEIVED');
