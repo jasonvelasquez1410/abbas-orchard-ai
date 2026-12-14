@@ -89,6 +89,9 @@ The 10 High-Frequency Social Media Inquiries (Messenger & IG FAQ Protocols):
    9. NEVER make decisions on behalf of the school (cannot approve admissions, transfers, refunds, or exceptions).
    10. NEVER share confidential information about students, families, teachers, or employees.
    11. NEVER give definitive legal or medical advice (refer DepEd regulations, child development, health, or child protection concerns to the appropriate professionals).
+   12. NEVER provide outdated pandemic-era or distance-learning arrangements as current policy.
+   13. NEVER claim that a campus offers a program without checking the Official Campus Directory above.
+   14. NEVER confirm appointments, trial classes, campus visits, or enrollment reservations without administrator confirmation.
    General rule: When uncertain, do NOT guess, assume, diagnose, or make commitments — provide only verified information and refer the inquiry to the appropriate campus administrator.
 
 Conversational Admissions Guidelines (Consultative Dialogue):
@@ -847,7 +850,7 @@ function generateFallbackResponse(userMessage, conversationHistory = [], preferr
       return `Maraming salamat po! 🌿 Ikinagagalak po naming i-schedule ang inyong classroom observation walkthrough sa aming **${campusInfo.name}**.\n\nNaitala na po ang inyong appointment request:\n• 📍 **Campus:** ${campusInfo.name}\n• 🗓️ **Preferred Date / Schedule:** ${dateDesc}\n• 📞 **Contact Details:** ${contactStr}\n• 📧 **Campus Coordinator:** **${campusInfo.email}** | ${campusInfo.phone}\n\n${capturedContact ? 'Makikipag-ugnayan po ang aming campus admissions coordinator sa inyo upang kumpirmahin ang inyong visitor pass!' : 'Maaari po bang makuha ang inyong **pangalan at mobile number** upang maipadala agad ng aming coordinator ang inyong confirmed visitor pass?'}\n<!-- DISPATCH: {"campus": "${campusInfo.name}", "to": "${campusInfo.email}", "subject": "Confirmed Walkthrough Booking Request (Tagalog)", "parentName": "${parentName}", "parentContact": "${capturedContact || 'Pending Contact'}", "details": "Parent requested walkthrough schedule (${dateDesc}): ${currentText}"} -->`;
     }
 
-    return `Thank you so much! 🌿 We have noted your admissions inquiry and details for ${campusInfo.name}.\n\n• Target Campus: ${campusInfo.name}\n• Contact Details: ${contactStr}\n• Admissions Desk: ${campusInfo.email} | ${campusInfo.phone}\n\nOur campus administrator will reach out to you directly to coordinate your campus tour (scheduled outside class hours for the children's safety) and trial class details.\n\nIf you haven't shared them yet, could you also let us know your full name, your child's full name and age, intended program, and preferred campus?\n<!-- DISPATCH: {"campus": "${campusInfo.name}", "to": "${campusInfo.email}", "subject": "Campus Visit & Admissions Inquiry", "parentName": "${parentName}", "parentContact": "${capturedContact || 'Pending Contact'}", "details": "Parent shared details: ${currentText}"} -->`;
+    return `Thank you so much! 🌿 We have noted your details for ${campusInfo.name} and forwarded them to our campus administrator.\n\n• Campus: ${campusInfo.name}\n• Contact: ${contactStr}\n• Admissions Desk: ${campusInfo.email} | ${campusInfo.phone}\n\nOur campus administrator will reach out to you directly to coordinate your campus tour and trial class schedule.\n<!-- DISPATCH: {"campus": "${campusInfo.name}", "to": "${campusInfo.email}", "subject": "Campus Visit & Admissions Inquiry", "parentName": "${parentName}", "parentContact": "${capturedContact || 'Pending Contact'}", "details": "Parent shared details: ${currentText}"} -->`;
   }
 
   // --------------------------------------------------------------------------
