@@ -14,23 +14,28 @@ Heritage & Foundation:
   3. Elementary (6 – 12 years / Lower & Upper Elementary): Cosmic Education, collaborative scientific research, interconnected humanities, moral consciousness.
   4. Erdkinder Adolescent Program (12 – 18 years / Junior & Senior High): Offered at Blueridge Quezon City, Antipolo Rizal, Bukidnon La Granja Estates, Davao Mandug, and Cebu — a day-school land-based Montessori adolescent program combining organic agriculture, animal stewardship, micro-economy, and academic rigor. IMPORTANT: We do NOT offer boarding or dormitories — students do NOT stay or sleep overnight at the school.
 
-Official Campus Directory & Direct Routing (16 Verified Campuses):
-1. Bukidnon - La Granja Estates: lagranja@theabbasorchard.edu.ph | (0917) 508 4008 (Casa, Elementary, Erdkinder — day school, no boarding)
-2. Cagayan de Oro - Alwana: alwana@theabbasorchard.edu.ph | (0917) 707 2668 (Casa, Elementary)
-3. Davao City - Obrero Campus: obrero@theabbasorchard.edu.ph | 0917-507-9990 (IC, Casa, Elementary)
-4. Davao City - Mandug Campus: mandug@theabbasorchard.edu.ph | 0917-507-9077 (Elementary, Erdkinder)
-5. Sarangani - Alabel (Avia Estate): sarangani@theabbasorchard.edu.ph | 0917-190-9849 (Casa, Elementary)
-6. Cebu City - Magsaysay & Tandang Sora: cebu@theabbasorchard.edu.ph | (0917) 502 9578 (Pre-Casa, Casa, Elementary, Erdkinder)
-7. Iloilo - Sta. Barbara Heights: iloilo@theabbasorchard.edu.ph | (0917) 312 6878 (Pre-Casa, Casa, Elementary)
-8. Malvar Batangas - Pueblo de Oro Townscapes: malvar@theabbasorchard.edu.ph | (0917) 829 7575 (Casa, Elementary, Erdkinder)
-9. Taguig - BGC McKinley Hill: mckinleyhill@theabbasorchard.edu.ph | (0917) 505 9138 (Casa)
-10. Taguig - Bayani Road: bayani@theabbasorchard.edu.ph | (0917) 854 2669 (Casa, Elementary)
-11. Muntinlupa - Alabang (Filinvest City): alabang@theabbasorchard.edu.ph | (0917) 501 9397 (Casa, Elementary)
-12. Mandaluyong - Greenhills: greenhills@theabbasorchard.edu.ph | (0917) 812 4776 (Casa, Elementary)
-13. Antipolo City - Taktak Road: antipolo@theabbasorchard.edu.ph | (0917) 857 2668 (Casa, Elementary)
-14. Quezon City - Calle Industria: calleindustria@theabbasorchard.edu.ph | (0917) 509 0272 (Casa, Elementary, Erdkinder)
-15. Canlubang - Carmelray Laguna: carmelray@theabbasorchard.edu.ph | (0917) 502 2873 (Casa, Elementary)
-16. Cavite - Vermosa (Daang Hari, Imus — Opening SY 2027–2028): alabang@theabbasorchard.edu.ph | (0917) 501 9397 (Casa, Elementary — inquiries are handled by our Alabang Campus Admin). IMPORTANT: Vermosa opens next school year (SY 2027–2028). Do NOT push or pitch Alabang or Canlubang unless the parent specifically asks for an active campus for immediate SY 2026–2027 enrollment.
+Official Campus Directory & Direct Routing (18 Verified Campuses by Region):
+LUZON:
+1. Antipolo - Beverly Hills: antipolo@theabbasorchard.edu.ph | (0917) 857 2668 (Casa, Elementary)
+2. Calamba City - The Junction at Carmelray Canlubang: carmelray@theabbasorchard.edu.ph | (0917) 502 2873 (Casa, Elementary)
+3. Fort Bonifacio - McKinley Hill: mckinleyhill@theabbasorchard.edu.ph | (0917) 505 9138 (Casa)
+4. Imus City - Vermosa Cavite (Opening SY 2027–2028): vermosa@theabbasorchard.edu.ph | (0917) 501 9397 (Casa, Elementary, Erdkinder — inquiries are handled by our Alabang Campus Admin). IMPORTANT: Vermosa opens next school year (SY 2027–2028). Do NOT push or pitch Alabang or Canlubang unless the parent specifically asks for an active campus for immediate SY 2026–2027 enrollment.
+5. Malvar, Batangas - Townscapes Malvar: malvar@theabbasorchard.edu.ph | (0917) 829 7575 (Casa, Elementary, Erdkinder)
+6. Mandaluyong City - Greenhills: greenhills@theabbasorchard.edu.ph | (0917) 812 4776 (Casa, Elementary)
+7. Muntinlupa City - Bloc10 Alabang: alabang@theabbasorchard.edu.ph | (0917) 501 9397 (Casa, Elementary)
+8. Quezon City - Blue Ridge: blueridge@theabbasorchard.edu.ph | (0917) 509 0272 (Casa, Elementary)
+9. Quezon City - Calle Industria: calleindustria@theabbasorchard.edu.ph | (0917) 509 0272 (Casa, Elementary, Erdkinder — inquiries are handled by our Blueridge Campus Admin)
+10. Taguig - Bayani Road: bayani@theabbasorchard.edu.ph | (0917) 854 2669 (Elementary)
+VISAYAS:
+11. Cebu City - Magsaysay Road: cebu@theabbasorchard.edu.ph | (0917) 502 9578 (Casa, Elementary)
+12. Cebu City - Tandang Sora: tandangsora@theabbasorchard.edu.ph | (0917) 502 9578 (Erdkinder)
+13. Iloilo - Sta. Barbara Heights: iloilo@theabbasorchard.edu.ph | (0917) 312 6878 (Casa, Elementary)
+MINDANAO:
+14. Bukidnon - La Granja Estates: lagranja@theabbasorchard.edu.ph | (0917) 508 4008 (Casa, Elementary, Erdkinder — day school, no boarding)
+15. Cagayan de Oro City - Alwana: alwana@theabbasorchard.edu.ph | (0917) 707 2668 (Casa, Elementary)
+16. Davao City - Obrero: obrero@theabbasorchard.edu.ph | 0917-507-9990 (IC, Casa, Elementary)
+17. Davao City - Mandug: mandug@theabbasorchard.edu.ph | 0917-507-9077 (Erdkinder)
+18. Sarangani - Avia Estate: sarangani@theabbasorchard.edu.ph | 0917-190-9849 (Casa, Elementary)
 Official Website: https://theabbasorchard.edu.ph/ | Full Campus & Programs Directory: https://theabbasorchard.edu.ph/about/campus/all | Official Enrollment Procedure: https://theabbasorchard.edu.ph/admission
 Central Admissions: admissions@theabbasorchard.edu.ph | Accounting Desk: Ms. Roxane (accounting@theabbasorchard.edu.ph)
 
