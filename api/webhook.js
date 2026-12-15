@@ -10,6 +10,9 @@ const processedMids = new Set();
 // Human takeover map: silences AI for 24 hours when a human admin replies via Meta Business Suite
 const humanTakeoverMap = new Map();
 const HUMAN_TAKEOVER_MS = 24 * 60 * 60 * 1000;
+// Lead dispatch deduplication: prevents sending multiple emails for the same parent chat within 30 minutes
+const recentLeadDispatchMap = new Map();
+const LEAD_DISPATCH_COOLDOWN_MS = 30 * 60 * 1000;
 
 /**
  * Meta Graph API Version
@@ -160,13 +163,24 @@ module.exports = async function handler(req, res) {
               // 5. Send message chunks safely (1,000 char limit for IG DM, 2,000 char limit for Messenger)
               await sendSplitMessages(senderPsid, activeAccessToken, replyText, isInstagram ? 950 : 1900);
 
-              // 6. Dispatch lead notification if contact details or walkthrough booked
+              // 6. Dispatch lead notification (deduplicated: max 1 email per parent/campus every 30 mins unless new contact provided)
               if (aiResult.dispatch) {
-                console.log(`⚡ [LEAD CAPTURED VIA ${channelLabel}]:`, aiResult.dispatch);
-                try {
-                  await dispatchLead(aiResult.dispatch, channelKey);
-                } catch (dispErr) {
-                  console.warn(`${channelLabel} lead dispatch warning:`, dispErr.message);
+                const targetTo = aiResult.dispatch.to || 'admissions@theabbasorchard.edu.ph';
+                const leadKey = `${channelKey}:${senderPsid}:${targetTo}`;
+                const lastDispatched = recentLeadDispatchMap.get(leadKey);
+                const hasRealContact = Boolean(aiResult.dispatch.parentContact && !/captured via ai|pending/i.test(aiResult.dispatch.parentContact));
+                const withinCooldown = lastDispatched && (Date.now() - lastDispatched.time) < LEAD_DISPATCH_COOLDOWN_MS;
+
+                if (!withinCooldown || (hasRealContact && !lastDispatched?.hadContact)) {
+                  recentLeadDispatchMap.set(leadKey, { time: Date.now(), hadContact: hasRealContact });
+                  console.log(`⚡ [LEAD CAPTURED VIA ${channelLabel}]:`, aiResult.dispatch);
+                  try {
+                    await dispatchLead(aiResult.dispatch, channelKey);
+                  } catch (dispErr) {
+                    console.warn(`${channelLabel} lead dispatch warning:`, dispErr.message);
+                  }
+                } else {
+                  console.log(`ℹ️ Skipping duplicate lead email for ${senderPsid} -> ${targetTo} (already dispatched within 30m).`);
                 }
               }
 
