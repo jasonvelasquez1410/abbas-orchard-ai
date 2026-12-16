@@ -342,6 +342,17 @@ module.exports = async function handler(req, res) {
       .replace(/\bMommy\s+or\s+Daddy\b/gi, 'Sir or Miss')
       .replace(/\bDear\s+(?:Mommy|Daddy)\b/gi, 'Dear Sir/Miss');
 
+    // Automated Holiday Break Notice (Dec 18, 2026 – Jan 3, 2027 PHT; auto-disables Jan 4, 2027)
+    const phDateStr = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Manila' });
+    const isHolidayBreak = phDateStr >= '2026-12-18' && phDateStr <= '2027-01-03';
+    const involvesAdminFollowUp = Boolean(
+      dispatchData ||
+      /\b(campus administrator|campus tour|campus visit|trial class|reach out|coordinate)\b/i.test(cleanText)
+    );
+    if (isHolidayBreak && involvesAdminFollowUp && !/january 4|holiday break/i.test(cleanText)) {
+      cleanText += '\n\nPlease note that our campuses are currently on holiday break — our campus administrator has received your details and will reach out once operations resume on January 4. Happy holidays!';
+    }
+
     return res.status(200).json({
       reply: cleanText,
       dispatch: dispatchData
